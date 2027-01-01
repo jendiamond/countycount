@@ -1,0 +1,22 @@
+{
+  "name": "countycount",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "engines": {
+    "node": ">=22.12"
+  },
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "test": "node --test tests/*.test.js"
+  },
+  "dependencies": {
+    "vue": "^3.5.48"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-vue": "^6.1.2",
+    "vite": "^8.4.6"
+  }
+}

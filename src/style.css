@@ -1,0 +1,132 @@
+:root {
+  --night: #10152e;
+  --text: #f4f1e8;
+  --muted: #aeb4d0;
+  --gold: #ffc857;
+  font-family: ui-rounded, 'SF Pro Rounded', system-ui, sans-serif;
+  color: var(--text);
+  background: var(--night);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+}
+
+main {
+  overflow-x: clip;
+  min-height: 100vh;
+  min-height: 100dvh;
+  padding: max(24px, env(safe-area-inset-top)) 24px max(24px, env(safe-area-inset-bottom));
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(28px, 7vh, 56px);
+  text-align: center;
+}
+
+h1 {
+  font-size: clamp(2.5rem, 12vw, 5rem);
+  line-height: 1.05;
+  color: var(--gold);
+  text-wrap: balance;
+}
+
+h1 span {
+  display: block;
+  font-size: 1.9em;
+  line-height: 1;
+}
+
+h2 {
+  font-size: 1.25rem;
+  font-weight: 600;
+}
+
+dl {
+  display: flex;
+  justify-content: center;
+  gap: 18px;
+  margin-top: 12px;
+}
+
+dd {
+  font-size: clamp(2.25rem, 12vw, 4rem);
+  font-weight: 700;
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+}
+
+dt {
+  color: var(--muted);
+  font-size: 0.9375rem;
+}
+
+/* One countdown on screen: fill the phone with it. */
+.big dl {
+  flex-direction: column;
+  gap: 2vh;
+  margin-top: 3vh;
+}
+
+.big dd {
+  font-size: min(38vw, 19vh);
+  line-height: 0.95;
+  color: var(--gold);
+}
+
+.final {
+  font-size: min(80vw, 60vh);
+  font-weight: 800;
+  line-height: 1;
+  color: var(--gold);
+  font-variant-numeric: tabular-nums;
+}
+
+@media (orientation: landscape) {
+  main {
+    flex-flow: row wrap;
+    align-content: center;
+    gap: 5vh 48px;
+  }
+
+  h1 {
+    width: 100%;
+    font-size: min(3.5rem, 13vh);
+  }
+
+  h1 span {
+    display: inline;
+    font-size: 1em;
+  }
+
+  dd {
+    font-size: min(3.5rem, 5vw);
+  }
+
+  .big dl {
+    flex-direction: row;
+    gap: 5vw;
+  }
+
+  .big dd {
+    font-size: min(20vw, 45vh);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .final {
+    animation: pop 0.35s ease-out;
+  }
+
+  h1 {
+    animation: pop 0.6s ease-out;
+  }
+}
+
+@keyframes pop {
+  from {
+    transform: scale(1.2);
+  }
+}

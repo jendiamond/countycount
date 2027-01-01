@@ -1,0 +1,52 @@
+// Everything runs on Los Angeles time, even if the phone is set to another zone.
+const ZONE = 'America/Los_Angeles';
+
+const laFormat = new Intl.DateTimeFormat('en-US', {
+  timeZone: ZONE,
+  hourCycle: 'h23',
+  year: 'numeric',
+  month: 'numeric',
+  day: 'numeric',
+  hour: 'numeric',
+});
+
+const monthFormat = new Intl.DateTimeFormat('en-US', { timeZone: ZONE, month: 'long' });
+
+function laParts(ms) {
+  const parts = {};
+  for (const { type, value } of laFormat.formatToParts(ms)) parts[type] = Number(value);
+  return parts;
+}
+
+// Midnight in LA on the 1st of a month (1-12; 13 means next January).
+// LA is 8 hours behind UTC in winter and 7 in summer.
+export function startOfMonth(year, month) {
+  const summer = Date.UTC(year, month - 1, 1, 7);
+  return laParts(summer).hour === 0 ? summer : Date.UTC(year, month - 1, 1, 8);
+}
+
+// What to show at a given moment.
+export function getStatus(now) {
+  const { year, month, day } = laParts(now);
+  const countdowns = [{ name: String(year + 1), target: startOfMonth(year + 1, 1) }];
+
+  // In December the next month starts at the new year, so one countdown covers both.
+  if (month !== 12) {
+    const target = startOfMonth(year, month + 1);
+    countdowns.push({ name: monthFormat.format(target), target });
+  }
+
+  return { year, isNewYearsDay: month === 1 && day === 1, countdowns };
+}
+
+// Rounds up, so the count reads 1 until the exact moment of midnight.
+export function timeLeft(target, now) {
+  const total = Math.max(0, Math.ceil((target - now) / 1000));
+  return {
+    total,
+    days: Math.floor(total / 86400),
+    hours: Math.floor(total / 3600) % 24,
+    minutes: Math.floor(total / 60) % 60,
+    seconds: total % 60,
+  };
+}
