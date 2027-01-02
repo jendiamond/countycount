@@ -34,7 +34,7 @@ export function getStatus(now) {
   const { year, month, day } = today(now);
   return {
     year,
-    isNewYearsDay: month === 1 && day === 1,
+    isNewYear: month === 1 && day <= 7, // the greeting stays up for the first week
     isDecember: month === 12,
     nextYear: startOfMonth(year + 1, 1),
   };

@@ -1,5 +1,5 @@
 <script setup>
-// Shown all day on January 1.
+// Shown from January 1 through January 7.
 defineProps({
   year: { type: Number, required: true },
 });

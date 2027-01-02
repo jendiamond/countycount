@@ -40,7 +40,7 @@ pnpm build
 - `src/App.vue`: what every page shares (the links and the heading)
 - `src/HomePage.vue`: the front page
 - `src/CountdownPage.vue`: the countdown to the next year, at `/countdown`
-- `src/NewYearGreeting.vue`: the greeting both of those show on January 1
+- `src/NewYearGreeting.vue`: the greeting both of those show from January 1 through January 7
 - `src/MonthPage.vue`: the page for a month, such as `/january`
 - `src/DayPage.vue`: the page for one day
 - `src/MonthLogPage.vue`: looking back at a month, such as `/january/2027`

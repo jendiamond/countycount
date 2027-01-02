@@ -24,7 +24,7 @@ const goalYears = computed(() => {
 </script>
 
 <template>
-  <NewYearGreeting v-if="status.isNewYearsDay" :year="status.year" />
+  <NewYearGreeting v-if="status.isNewYear" :year="status.year" />
   <!-- In December the countdown fills the phone, ready for New Year's Eve. -->
   <Countdown
     :title="`Countdown to ${status.year + 1}`"
