@@ -347,6 +347,28 @@ h2 {
   cursor: pointer;
 }
 
+.log li .arrows {
+  flex: none;
+  display: flex;
+  gap: 4px;
+  margin-left: auto;
+  padding: 2px 0;
+}
+
+.log li .arrows button {
+  width: 44px;
+  border: 1px solid #ffffff40;
+  border-radius: 12px;
+  color: var(--gold);
+  font-size: 1.25rem;
+  text-decoration: none;
+}
+
+.log li .arrows button:disabled {
+  opacity: 0.3;
+  cursor: default;
+}
+
 .block {
   overflow-wrap: anywhere;
 }

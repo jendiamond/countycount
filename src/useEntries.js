@@ -1,6 +1,9 @@
 import { onScopeDispose, ref, watch } from 'vue';
 import { useAccount } from './useAccount.js';
 
+// Entries are in the order they were written, unless they have been rearranged.
+const placeOf = (entry) => entry.order ?? entry.created;
+
 // The signed-in person's entries of one kind, kept up to date: 'intentions', 'activities',
 // 'goals', 'habits' (things to do everyday) or 'checks' (the days each habit was done).
 // Intentions, activities and checks belong to a day, so they also need
@@ -21,7 +24,7 @@ export function useEntries(kind, from = ref(null), to = from) {
       person.uid,
       kind,
       first && { first, last },
-      (list) => (entries.value = list.sort((a, b) => a.created - b.created)),
+      (list) => (entries.value = list.sort((a, b) => placeOf(a) - placeOf(b))),
       () => (problem.value = `Could not load your ${kind}. Refresh the page to try again.`),
     );
   }, { immediate: true });
@@ -44,9 +47,26 @@ export function useEntries(kind, from = ref(null), to = from) {
   async function setDone(id, done) {
     problem.value = '';
     try {
-      await getBackend().changeEntry(user.value.uid, kind, id, { done });
+      await getBackend().changeEntries(user.value.uid, kind, { [id]: { done } });
     } catch {
       problem.value = 'Could not save that check mark. Please try again.';
+    }
+  }
+
+  // Moves an entry up (-1) or down (1) by trading places with the one next to it.
+  async function move(id, step) {
+    problem.value = '';
+    const index = entries.value.findIndex((entry) => entry.id === id);
+    const entry = entries.value[index];
+    const neighbor = entries.value[index + step];
+    if (!entry || !neighbor) return;
+    try {
+      await getBackend().changeEntries(user.value.uid, kind, {
+        [entry.id]: { order: placeOf(neighbor) },
+        [neighbor.id]: { order: placeOf(entry) },
+      });
+    } catch {
+      problem.value = 'Could not save the new order. Please try again.';
     }
   }
 
@@ -59,5 +79,5 @@ export function useEntries(kind, from = ref(null), to = from) {
     }
   }
 
-  return { entries, problem, add, setDone, remove };
+  return { entries, problem, add, setDone, move, remove };
 }

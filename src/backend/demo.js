@@ -31,8 +31,8 @@ export async function addEntry(uid, kind, entry, givenId) {
   tellWatchers();
 }
 
-export async function changeEntry(uid, kind, id, changes) {
-  entries.set(id, { ...entries.get(id), ...changes });
+export async function changeEntries(uid, kind, changes) {
+  for (const [id, change] of Object.entries(changes)) entries.set(id, { ...entries.get(id), ...change });
   tellWatchers();
 }
 

@@ -4,7 +4,7 @@
 import { initializeApp } from 'firebase/app';
 import { getAuth, GoogleAuthProvider, onAuthStateChanged, signInWithPopup, signOut } from 'firebase/auth';
 import {
-  collection, deleteDoc, doc, getFirestore, onSnapshot, query, setDoc, updateDoc, where,
+  collection, deleteDoc, doc, getFirestore, onSnapshot, query, setDoc, where, writeBatch,
 } from 'firebase/firestore';
 
 const app = initializeApp({
@@ -52,7 +52,12 @@ export function addEntry(uid, kind, entry, id) {
   return setDoc(id ? doc(all, id) : doc(all), entry);
 }
 
-// changes is only what is different, such as { done: true }.
-export const changeEntry = (uid, kind, id, changes) => updateDoc(doc(entriesOf(uid, kind), id), changes);
+// changes has only what is different for each id, such as { someId: { done: true } }.
+// They are saved all together or not at all.
+export function changeEntries(uid, kind, changes) {
+  const batch = writeBatch(db);
+  for (const [id, change] of Object.entries(changes)) batch.update(doc(entriesOf(uid, kind), id), change);
+  return batch.commit();
+}
 
 export const removeEntry = (uid, kind, id) => deleteDoc(doc(entriesOf(uid, kind), id));
