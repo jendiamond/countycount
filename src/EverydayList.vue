@@ -19,9 +19,10 @@ const props = defineProps({
 const { user } = useAccount();
 const habits = reactive(useEntries('habits'));
 const checks = reactive(useEntries('checks', toRef(props, 'date')));
-const editing = ref(false); // shows the Delete buttons
+const editing = ref(false); // shows the arrows and Delete buttons in place of the boxes
 
 const canEdit = computed(() => props.editable && openGoalYear(props.now) !== null);
+const isEditing = computed(() => canEdit.value && editing.value);
 const problem = computed(() => habits.problem || checks.problem);
 const entries = computed(() => {
   if (!habits.entries || !checks.entries) return null; // still loading
@@ -53,12 +54,14 @@ function setDone(id, done) {
       <small v-if="!hideDate">{{ dayName }}</small>
     </h2>
     <EntryList
-      checkable
-      :removable="canEdit && editing"
+      :checkable="!isEditing"
+      :movable="isEditing"
+      :removable="isEditing"
       empty="Nothing here yet."
       :entries="entries"
       :problem="problem"
       @done="setDone"
+      @move="habits.move"
       @remove="habits.remove"
     />
     <template v-if="canEdit">
@@ -66,7 +69,7 @@ function setDone(id, done) {
         {{ editing ? 'Done' : 'Edit list' }}
       </button>
       <AddEntry label="Add something to do everyday" @add="habits.add" />
-      <p class="quiet">You can add and delete these through January 7. Then they're set for the year.</p>
+      <p class="quiet">You can add, rearrange and delete these through January 7. Then they're set for the year.</p>
     </template>
   </section>
 </template>

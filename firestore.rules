@@ -39,8 +39,8 @@ service cloud.firestore {
         && request.resource.data.get('done', false) is bool;
     }
 
-    // countycount: and only their own things to do everyday. They can be added to and
-    // deleted only while a year's goals are open.
+    // countycount: and only their own things to do everyday. They can be added to,
+    // rearranged and deleted only while a year's goals are open.
     match /users/{uid}/habits/{habitId} {
       allow read: if isOwner(uid);
       allow delete: if isOwner(uid) && anyGoalsAreOpen();
@@ -49,6 +49,11 @@ service cloud.firestore {
         && request.resource.data.keys().hasOnly(['text', 'created'])
         && isText(request.resource.data.text)
         && request.resource.data.created is number;
+      // Rearranging the list changes only the order.
+      allow update: if isOwner(uid)
+        && anyGoalsAreOpen()
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['order'])
+        && request.resource.data.order is number;
     }
 
     // countycount: and only their own check marks, at most one for each habit and day.
