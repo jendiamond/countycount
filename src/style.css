@@ -3,7 +3,9 @@
   --text: #f4f1e8;
   --muted: #aeb4d0;
   --gold: #ffc857;
-  --pink: #ff5c8a;
+  --pink: #ff7096;
+  --nav-width: 480px;
+  --nav-columns: 7;
   font-family: ui-rounded, 'SF Pro Rounded', system-ui, sans-serif;
   color: var(--text);
   background: var(--night);
@@ -28,8 +30,8 @@ nav {
 /* Two rows on a phone, one row where there is room. */
 nav ul {
   display: grid;
-  grid-template-columns: repeat(7, 1fr);
-  max-width: 480px;
+  grid-template-columns: repeat(var(--nav-columns), 1fr);
+  max-width: var(--nav-width);
   margin: 0 auto;
   padding: 0;
   list-style: none;
@@ -314,19 +316,24 @@ dt {
   font-size: 0.9375rem;
 }
 
-/* The countdown page's title runs from one side of the screen to the other. */
+/* The countdown page's title lines up with the navbar: from the H of HOME to the last link. */
 .full-width {
   width: 100%;
 }
 
 .wide-title {
-  margin: 0 -12px;
+  position: relative;
+  left: 50%;
+  width: min(100% + 24px, var(--nav-width));
+  translate: -50%;
   color: var(--pink);
 }
 
 .wide-title svg {
   display: block;
-  width: 100%;
+  /* The links are centered in their columns, so leave out the gaps at both ends. */
+  width: calc(100% - 100% / var(--nav-columns) + 37px);
+  margin: 0 auto;
   overflow: visible;
 }
 
@@ -391,9 +398,9 @@ dt {
 }
 
 @media (min-width: 700px) {
-  nav ul {
-    grid-template-columns: repeat(14, 1fr);
-    max-width: 800px;
+  :root {
+    --nav-width: 800px;
+    --nav-columns: 14;
   }
 
   nav li:nth-child(8)::before {
