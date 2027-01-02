@@ -2,14 +2,16 @@
 import { computed, reactive, ref, toRef } from 'vue';
 import AddEntry from './AddEntry.vue';
 import EntryList from './EntryList.vue';
-import { describeDay, parseDate } from './time.js';
+import { describeDay, openGoalYear, parseDate } from './time.js';
 import { useAccount } from './useAccount.js';
 import { useEntries } from './useEntries.js';
 
 // Things to do everyday, each with a box to check off for one day.
-// The list itself is written on the front page (`editable`).
+// The list itself is written on the front page (`editable`), and only while goals are
+// open too. After that it can't be added to or deleted from, but the boxes still work.
 const props = defineProps({
   date: { type: String, required: true }, // the day being checked off, such as 2027-01-01
+  now: { type: Number, required: true },
   editable: { type: Boolean, default: false },
   hideDate: { type: Boolean, default: false }, // for a page that already shows the date
 });
@@ -19,6 +21,7 @@ const habits = reactive(useEntries('habits'));
 const checks = reactive(useEntries('checks', toRef(props, 'date')));
 const editing = ref(false); // shows the Delete buttons
 
+const canEdit = computed(() => props.editable && openGoalYear(props.now) !== null);
 const problem = computed(() => habits.problem || checks.problem);
 const entries = computed(() => {
   if (!habits.entries || !checks.entries) return null; // still loading
@@ -44,25 +47,26 @@ function setDone(id, done) {
 </script>
 
 <template>
-  <section v-if="user && (editable || entries?.length || problem)" class="log">
+  <section v-if="user && (canEdit || entries?.length || problem)" class="log">
     <h2>
       THINGS TO DO EVERYDAY
       <small v-if="!hideDate">{{ dayName }}</small>
     </h2>
     <EntryList
       checkable
-      :removable="editable && editing"
+      :removable="canEdit && editing"
       empty="Nothing here yet."
       :entries="entries"
       :problem="problem"
       @done="setDone"
       @remove="habits.remove"
     />
-    <template v-if="editable">
+    <template v-if="canEdit">
       <button v-if="entries?.length" class="edit" type="button" @click="editing = !editing">
         {{ editing ? 'Done' : 'Edit list' }}
       </button>
       <AddEntry label="Add something to do everyday" @add="habits.add" />
+      <p class="quiet">You can add and delete these through January 7. Then they're set for the year.</p>
     </template>
   </section>
 </template>

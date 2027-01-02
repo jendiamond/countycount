@@ -33,6 +33,6 @@ const goalYears = computed(() => {
     :big="status.isDecember"
   />
   <GoalList v-for="year in goalYears" :key="year" editable :year="year" :now="now" />
-  <EverydayList editable :date="describeDay(today(now)).date" />
+  <EverydayList editable :now="now" :date="describeDay(today(now)).date" />
   <SignedInAs />
 </template>

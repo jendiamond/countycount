@@ -39,10 +39,13 @@ service cloud.firestore {
         && request.resource.data.get('done', false) is bool;
     }
 
-    // countycount: and only their own things to do everyday.
+    // countycount: and only their own things to do everyday. They can be added to and
+    // deleted only while a year's goals are open.
     match /users/{uid}/habits/{habitId} {
-      allow read, delete: if isOwner(uid);
+      allow read: if isOwner(uid);
+      allow delete: if isOwner(uid) && anyGoalsAreOpen();
       allow create: if isOwner(uid)
+        && anyGoalsAreOpen()
         && request.resource.data.keys().hasOnly(['text', 'created'])
         && isText(request.resource.data.text)
         && request.resource.data.created is number;
@@ -62,6 +65,11 @@ service cloud.firestore {
     function goalsAreOpen(year) {
       return request.time >= timestamp.date(year - 1, 12, 1) + duration.value(8, 'h')
         && request.time < timestamp.date(year, 1, 8) + duration.value(8, 'h');
+    }
+
+    // True from December 1 through January 7 of any year.
+    function anyGoalsAreOpen() {
+      return goalsAreOpen(request.time.year()) || goalsAreOpen(request.time.year() + 1);
     }
 
     // countycount: and only their own goals. Once the year's goals close, they can't be
