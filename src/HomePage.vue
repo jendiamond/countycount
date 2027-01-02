@@ -1,6 +1,8 @@
 <script setup>
 import { computed } from 'vue';
 import Countdown from './Countdown.vue';
+import GoalList from './GoalList.vue';
+import SignedInAs from './SignedInAs.vue';
 import { getStatus } from './time.js';
 
 const props = defineProps({
@@ -22,4 +24,6 @@ const status = computed(() => getStatus(props.now));
     :now="now"
     :big="status.countdowns.length === 1"
   />
+  <GoalList editable />
+  <SignedInAs />
 </template>

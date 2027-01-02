@@ -1,35 +1,36 @@
 // Demo mode (pnpm demo): a pretend person, and nothing is saved. Reloading starts over.
-const activities = new Map();
+const entries = new Map();
+const watchers = new Set(); // one for each list on the page
 let tellUser = () => {};
-let tellDay = () => {};
 let nextId = 1;
+
+const tellWatchers = () => watchers.forEach((tell) => tell());
 
 export function watchUser(onUser) {
   tellUser = onUser;
   onUser(null);
-  return () => (tellUser = () => {});
 }
 
 export const signIn = async () => tellUser({ uid: 'demo', email: 'demo@example.com' });
 
 export const leave = async () => tellUser(null);
 
-export function watchDay(uid, date, onChange) {
-  tellDay = () => onChange(
-    [...activities]
-      .map(([id, activity]) => ({ ...activity, id, saving: false }))
-      .filter((activity) => activity.date === date),
+export function watchEntries(uid, kind, date, onChange) {
+  const tell = () => onChange(
+    [...entries.values()].filter((entry) => entry.kind === kind && (!date || entry.date === date)),
   );
-  tellDay();
-  return () => (tellDay = () => {});
+  watchers.add(tell);
+  tell();
+  return () => watchers.delete(tell);
 }
 
-export async function addActivity(uid, activity) {
-  activities.set(`demo${nextId++}`, activity);
-  tellDay();
+export async function addEntry(uid, kind, entry) {
+  const id = `demo${nextId++}`;
+  entries.set(id, { ...entry, kind, id, saving: false });
+  tellWatchers();
 }
 
-export async function removeActivity(uid, id) {
-  activities.delete(id);
-  tellDay();
+export async function removeEntry(uid, kind, id) {
+  entries.delete(id);
+  tellWatchers();
 }
