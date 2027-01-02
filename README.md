@@ -19,7 +19,7 @@ http://localhost:5195/?now=2026-12-31T23:59:45-08:00
 
 ## Intentions, activities and goals
 
-Each day has a page, such as `/january/01/2027`, where you sign in with Google and add your intentions. Each intention has a box to check off once it is done. Activities can no longer be added, but days that already have some still show them. Things to do everyday are also written on the front page. Every page except the countdown has a box to check each one off for the day, and a month's log, such as `/january/2027`, shows which days each was done. Goals are written on the front page and show on every month and day page. A year's goals, and the things to do everyday, can be added and deleted from December 1 through January 7, and then they are locked. The things to do everyday can be rearranged then too. The check boxes work all year. They are all kept in Firebase's database, in the same project as cardycards, and `firestore.rules` lets each person see only their own.
+Each day has a page, such as `/january/01/2027`, where you sign in with Google and add your intentions. Each intention has a box to check off once it is done, and "Edit intentions" lets you change or delete them. When the day is over, they can only be checked off. Activities can no longer be added, but days that already have some still show them. Things to do everyday are also written on the front page. Every page except the countdown has a box to check each one off for the day, and a month's log, such as `/january/2027`, shows which days each was done. Goals are written on the front page and show on every month and day page. A year's goals, and the things to do everyday, can be added and deleted from December 1 through January 7, and then they are locked. The things to do everyday can be rearranged then too. The check boxes work all year. They are all kept in Firebase's database, in the same project as cardycards, and `firestore.rules` lets each person see only their own.
 
 | Command | What it does |
 | --- | --- |
@@ -50,6 +50,7 @@ pnpm build
 - `src/EverydayList.vue`: the things to do everyday, with their check boxes
 - `src/MonthTracker.vue`: which days of a month they were done
 - `src/EntryList.vue` and `src/AddEntry.vue`: the list and the Add box that intentions, activities and goals all use
+- `src/EditEntry.vue`: the box for changing an intention's words
 - `src/SignIn.vue` and `src/SignedInAs.vue`: signing in and out
 - `src/useAccount.js`: who is signed in
 - `src/useEntries.js`: loading, adding, checking off, rearranging and deleting

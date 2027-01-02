@@ -30,7 +30,7 @@ const hasNext = computed(() => shown.value.date < current.value);
   </h2>
   <p v-if="isFuture">This day hasn't started yet.</p>
   <template v-else>
-    <DayLog :date="shown.date" />
+    <DayLog :date="shown.date" :is-over="shown.date < current" />
     <EverydayList hide-date :now="now" :date="shown.date" />
   </template>
   <div class="day-links">
