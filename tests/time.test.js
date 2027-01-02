@@ -11,7 +11,7 @@ const at = (iso) => Date.parse(iso);
 test('New Year’s Eve counts down to LA midnight', () => {
   const now = at('2026-12-31T20:30:00-08:00');
   const status = getStatus(now);
-  assert.equal(status.isNewYearsDay, false);
+  assert.equal(status.isNewYear, false);
   assert.equal(status.isDecember, true);
   assert.deepEqual(timeLeft(status.nextYear, now), {
     total: 12600, days: 0, hours: 3, minutes: 30, seconds: 0,
@@ -21,22 +21,23 @@ test('New Year’s Eve counts down to LA midnight', () => {
 test('the flip happens exactly at LA midnight', () => {
   const midnight = at('2027-01-01T00:00:00-08:00');
   const before = getStatus(midnight - 1);
-  assert.equal(before.isNewYearsDay, false);
+  assert.equal(before.isNewYear, false);
   assert.equal(timeLeft(before.nextYear, midnight - 1).total, 1);
 
   const after = getStatus(midnight);
-  assert.equal(after.isNewYearsDay, true);
+  assert.equal(after.isNewYear, true);
   assert.equal(after.isDecember, false);
   assert.equal(after.year, 2027);
   assert.equal(timeLeft(after.nextYear, midnight).days, 365);
 });
 
 test('New York midnight does not trigger it', () => {
-  assert.equal(getStatus(at('2027-01-01T00:00:00-05:00')).isNewYearsDay, false);
+  assert.equal(getStatus(at('2027-01-01T00:00:00-05:00')).isNewYear, false);
 });
 
-test('the greeting ends after January 1', () => {
-  assert.equal(getStatus(at('2027-01-02T00:00:00-08:00')).isNewYearsDay, false);
+test('the greeting ends after January 7', () => {
+  assert.equal(getStatus(at('2027-01-07T23:59:59-08:00')).isNewYear, true);
+  assert.equal(getStatus(at('2027-01-08T00:00:00-08:00')).isNewYear, false);
 });
 
 test('month starts follow daylight saving time', () => {

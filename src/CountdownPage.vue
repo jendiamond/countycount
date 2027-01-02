@@ -11,7 +11,7 @@ const props = defineProps({
 const status = computed(() => getStatus(props.now));
 
 // This page's first greeting is for 2028.
-const showGreeting = computed(() => status.value.isNewYearsDay && status.value.year >= 2028);
+const showGreeting = computed(() => status.value.isNewYear && status.value.year >= 2028);
 </script>
 
 <template>
