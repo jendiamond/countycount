@@ -1,11 +1,13 @@
 <script setup>
 import EntryList from './EntryList.vue';
 import SignIn from './SignIn.vue';
+import { today } from './time.js';
 import { useAccount } from './useAccount.js';
 import { useEntries } from './useEntries.js';
 
 // Goals are written on the front page (`editable`) and shown on the other pages.
 defineProps({
+  now: { type: Number, required: true },
   editable: { type: Boolean, default: false },
 });
 
@@ -15,7 +17,7 @@ const { entries, problem, add, remove } = useEntries('goals');
 
 <template>
   <section class="log">
-    <h2>Goals</h2>
+    <h2>GOALS FOR {{ today(now).year }}</h2>
     <EntryList
       v-if="user"
       :label="editable ? 'Add a goal' : ''"
