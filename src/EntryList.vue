@@ -2,11 +2,13 @@
 import { ref } from 'vue';
 
 // A list of intentions, activities or goals. With `label`, it also has a box to add more.
+// With `block`, the entries run together, separated by commas.
 defineProps({
   entries: { type: Array, default: null }, // null while loading
   problem: { type: String, default: '' },
   label: { type: String, default: '' },
   empty: { type: String, required: true },
+  block: { type: Boolean, default: false },
 });
 const emit = defineEmits(['add', 'remove']);
 
@@ -37,6 +39,10 @@ function confirmRemove(entry) {
 
   <p v-if="entries === null && !problem" class="quiet">Loading…</p>
   <p v-else-if="entries?.length === 0" class="quiet">{{ empty }}</p>
+  <p v-else-if="entries && block" class="block">
+    {{ entries.map((entry) => entry.text).join(', ') }}
+    <em v-if="entries.some((entry) => entry.saving)">Saving…</em>
+  </p>
   <ul v-else-if="entries">
     <li v-for="entry in entries" :key="entry.id">
       <span>{{ entry.text }} <em v-if="entry.saving">Saving…</em></span>
