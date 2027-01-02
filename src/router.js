@@ -35,7 +35,7 @@ export const router = createRouter({
   history: createWebHistory(),
   routes: [
     { path: '/', component: HomePage },
-    { path: '/countdown', component: CountdownPage, meta: { title: 'Countdown | countycount' } },
+    { path: '/countdown', component: CountdownPage, meta: { title: 'Countdown | countycount', noHeading: true } },
     ...monthRoutes,
     ...dayRoutes,
     ...monthLogRoutes,

@@ -14,7 +14,7 @@ const year = computed(() => getStatus(now.value).year);
 <template>
   <SiteNav :now="now" />
   <main>
-    <h1><span>{{ year }}</span> is going great!</h1>
+    <h1 v-if="!$route.meta.noHeading"><span>{{ year }}</span> is going great!</h1>
     <RouterView :now="now" />
   </main>
 </template>

@@ -9,15 +9,18 @@ const props = defineProps({
 });
 
 const status = computed(() => getStatus(props.now));
+
+// This page's first greeting is for 2028.
+const showGreeting = computed(() => status.value.isNewYearsDay && status.value.year >= 2028);
 </script>
 
 <template>
-  <NewYearGreeting v-if="status.isNewYearsDay" :year="status.year" />
-  <!-- The countdown fills the phone, except on January 1 when the greeting does. -->
+  <NewYearGreeting v-if="showGreeting" :year="status.year" />
+  <!-- The countdown fills the phone, except when the greeting does. -->
   <Countdown
     :title="`Countdown to ${status.year + 1}`"
     :target="status.nextYear"
     :now="now"
-    :big="!status.isNewYearsDay"
+    :big="!showGreeting"
   />
 </template>
