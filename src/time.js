@@ -1,6 +1,11 @@
 // Everything runs on Los Angeles time, even if the phone is set to another zone.
 const ZONE = 'America/Los_Angeles';
 
+export const MONTHS = [
+  'January', 'February', 'March', 'April', 'May', 'June',
+  'July', 'August', 'September', 'October', 'November', 'December',
+];
+
 const laFormat = new Intl.DateTimeFormat('en-US', {
   timeZone: ZONE,
   hourCycle: 'h23',
@@ -9,8 +14,6 @@ const laFormat = new Intl.DateTimeFormat('en-US', {
   day: 'numeric',
   hour: 'numeric',
 });
-
-const monthFormat = new Intl.DateTimeFormat('en-US', { timeZone: ZONE, month: 'long' });
 
 function laParts(ms) {
   const parts = {};
@@ -32,11 +35,25 @@ export function getStatus(now) {
 
   // In December the next month starts at the new year, so one countdown covers both.
   if (month !== 12) {
-    const target = startOfMonth(year, month + 1);
-    countdowns.push({ name: monthFormat.format(target), target });
+    countdowns.push({ name: MONTHS[month], target: startOfMonth(year, month + 1) });
   }
 
   return { year, isNewYearsDay: month === 1 && day === 1, countdowns };
+}
+
+// What a month's own page counts down to.
+export function getMonthCountdown(now, month) {
+  const { year, month: thisMonth } = laParts(now);
+  const name = MONTHS[month - 1];
+
+  if (month === thisMonth) {
+    return { title: `Time left in ${name}`, target: startOfMonth(year, month + 1) };
+  }
+  if (month > thisMonth) {
+    return { title: `Countdown to ${name}`, target: startOfMonth(year, month) };
+  }
+  // Already over this year, so count down to the next one.
+  return { title: `Countdown to ${name} ${year + 1}`, target: startOfMonth(year + 1, month) };
 }
 
 // Rounds up, so the count reads 1 until the exact moment of midnight.

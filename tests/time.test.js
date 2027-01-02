@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { getStatus, startOfMonth, timeLeft } from '../src/time.js';
+import { getMonthCountdown, getStatus, startOfMonth, timeLeft } from '../src/time.js';
 
 const at = (iso) => Date.parse(iso);
 const names = (status) => status.countdowns.map((c) => c.name);
@@ -44,4 +44,24 @@ test('month starts follow daylight saving time', () => {
   assert.equal(startOfMonth(2027, 4), at('2027-04-01T00:00:00-07:00'));
   assert.equal(startOfMonth(2027, 11), at('2027-11-01T00:00:00-07:00'));
   assert.equal(startOfMonth(2027, 12), at('2027-12-01T00:00:00-08:00'));
+});
+
+test('each month page counts down to the right moment', () => {
+  const now = at('2027-03-15T12:00:00-07:00');
+  assert.deepEqual(getMonthCountdown(now, 3), {
+    title: 'Time left in March', target: at('2027-04-01T00:00:00-07:00'),
+  });
+  assert.deepEqual(getMonthCountdown(now, 12), {
+    title: 'Countdown to December', target: at('2027-12-01T00:00:00-08:00'),
+  });
+  assert.deepEqual(getMonthCountdown(now, 1), {
+    title: 'Countdown to January 2028', target: at('2028-01-01T00:00:00-08:00'),
+  });
+});
+
+test('the December page ends at the new year', () => {
+  assert.equal(
+    getMonthCountdown(at('2027-12-31T23:00:00-08:00'), 12).target,
+    at('2028-01-01T00:00:00-08:00'),
+  );
 });

@@ -13,27 +13,95 @@
   margin: 0;
 }
 
-main {
-  overflow-x: clip;
+#app {
   min-height: 100vh;
   min-height: 100dvh;
-  padding: max(24px, env(safe-area-inset-top)) 24px max(24px, env(safe-area-inset-bottom));
+  display: flex;
+  flex-direction: column;
+}
+
+nav {
+  padding: max(8px, env(safe-area-inset-top)) 12px 0;
+}
+
+/* Two rows on a phone, one row where there is room. */
+nav ul {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  max-width: 480px;
+  margin: 0 auto;
+  padding: 0;
+  list-style: none;
+}
+
+nav li {
+  position: relative;
+}
+
+nav li:not(:nth-child(7n + 1))::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 15px;
+  height: 14px;
+  border-left: 1px solid var(--muted);
+}
+
+nav a {
+  display: grid;
+  place-items: center;
+  height: 44px;
+  padding-left: 2px;
+  color: var(--text);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+nav a:hover,
+nav a[aria-current='page'] {
+  color: var(--gold);
+}
+
+nav a[aria-current='page'] {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 6px;
+}
+
+nav a:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: -4px;
+  border-radius: 8px;
+}
+
+main {
+  flex: 1;
+  overflow-x: clip;
+  padding: 20px 24px max(24px, env(safe-area-inset-bottom));
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: clamp(28px, 7vh, 56px);
+  gap: clamp(20px, 4.5vh, 48px);
   text-align: center;
 }
 
 h1 {
-  font-size: clamp(2.5rem, 12vw, 5rem);
+  font-size: clamp(1.75rem, 8.5vw, 3.5rem);
+  line-height: 1.1;
+  text-wrap: balance;
+}
+
+.greeting {
+  font-size: clamp(2rem, 10vw, 4rem);
+  font-weight: 700;
   line-height: 1.05;
   color: var(--gold);
   text-wrap: balance;
 }
 
-h1 span {
+.greeting span {
   display: block;
   font-size: 1.9em;
   line-height: 1;
@@ -71,13 +139,13 @@ dt {
 }
 
 .big dd {
-  font-size: min(38vw, 19vh);
+  font-size: min(34vw, 12vh);
   line-height: 0.95;
   color: var(--gold);
 }
 
 .final {
-  font-size: min(80vw, 60vh);
+  font-size: min(80vw, 50vh);
   font-weight: 800;
   line-height: 1;
   color: var(--gold);
@@ -91,12 +159,20 @@ dt {
     gap: 5vh 48px;
   }
 
-  h1 {
+  h1,
+  .greeting {
     width: 100%;
-    font-size: min(3.5rem, 13vh);
   }
 
-  h1 span {
+  h1 {
+    font-size: min(3.5rem, 10vh);
+  }
+
+  .greeting {
+    font-size: min(3.25rem, 8vh);
+  }
+
+  .greeting span {
     display: inline;
     font-size: 1em;
   }
@@ -111,7 +187,23 @@ dt {
   }
 
   .big dd {
-    font-size: min(20vw, 45vh);
+    font-size: min(16vw, 34vh);
+  }
+}
+
+@media (min-width: 700px) {
+  nav ul {
+    grid-template-columns: repeat(13, 1fr);
+    max-width: 800px;
+  }
+
+  nav li:nth-child(8)::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 15px;
+    height: 14px;
+    border-left: 1px solid var(--muted);
   }
 }
 
@@ -120,7 +212,7 @@ dt {
     animation: pop 0.35s ease-out;
   }
 
-  h1 {
+  .greeting {
     animation: pop 0.6s ease-out;
   }
 }
