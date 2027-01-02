@@ -112,6 +112,19 @@ h2 {
   font-weight: 600;
 }
 
+/* "1st Day of January" */
+.day-count {
+  font-size: clamp(1.5rem, 7vw, 2.5rem);
+}
+
+.day-count span {
+  display: block;
+  font-size: min(34vw, 34vh);
+  font-weight: 800;
+  line-height: 1.05;
+  color: var(--gold);
+}
+
 dl {
   display: flex;
   justify-content: center;
