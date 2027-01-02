@@ -23,9 +23,11 @@ const activities = reactive(useEntries('activities', date));
     <section class="log" aria-label="Intentions">
       <h2>Intentions for the day</h2>
       <EntryList
+        checkable
         empty="No intentions for this day yet."
         :entries="intentions.entries"
         :problem="intentions.problem"
+        @done="intentions.setDone"
       />
       <AddEntry label="Add an intention" @add="intentions.add" />
     </section>

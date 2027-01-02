@@ -4,7 +4,7 @@
 import { initializeApp } from 'firebase/app';
 import { getAuth, GoogleAuthProvider, onAuthStateChanged, signInWithPopup, signOut } from 'firebase/auth';
 import {
-  collection, deleteDoc, doc, getFirestore, onSnapshot, query, setDoc, where,
+  collection, deleteDoc, doc, getFirestore, onSnapshot, query, setDoc, updateDoc, where,
 } from 'firebase/firestore';
 
 const app = initializeApp({
@@ -48,5 +48,8 @@ export function watchEntries(uid, kind, dates, onChange, onError) {
 }
 
 export const addEntry = (uid, kind, entry) => setDoc(doc(entriesOf(uid, kind)), entry);
+
+// changes is only what is different, such as { done: true }.
+export const changeEntry = (uid, kind, id, changes) => updateDoc(doc(entriesOf(uid, kind), id), changes);
 
 export const removeEntry = (uid, kind, id) => deleteDoc(doc(entriesOf(uid, kind), id));
