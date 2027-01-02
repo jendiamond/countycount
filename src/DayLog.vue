@@ -31,8 +31,9 @@ const activities = reactive(useEntries('activities', date));
       />
       <AddEntry label="Add an intention" @add="intentions.add" />
     </section>
-    <section class="log" aria-label="Activities">
-      <AddEntry label="What did you do?" @add="activities.add" />
+    <!-- Activities can't be added any more. Days that already have some still show them. -->
+    <section v-if="activities.entries?.length || activities.problem" class="log" aria-label="Activities">
+      <h2>What I did</h2>
       <EntryList
         removable
         empty="Nothing logged for this day yet."
@@ -43,6 +44,6 @@ const activities = reactive(useEntries('activities', date));
     </section>
   </template>
   <section v-else class="log">
-    <SignIn reason="Sign in to add your intentions and activities. Each person sees only their own." />
+    <SignIn reason="Sign in to add your intentions. Each person sees only their own." />
   </section>
 </template>
