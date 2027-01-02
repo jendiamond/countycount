@@ -87,12 +87,8 @@ main {
   text-align: center;
 }
 
-h1 {
-  font-size: clamp(1.75rem, 8.5vw, 3.5rem);
-  line-height: 1.1;
-  text-wrap: balance;
-}
-
+/* The heading and the New Year greeting look the same, with the year biggest. */
+h1,
 .greeting {
   font-size: clamp(2rem, 10vw, 4rem);
   font-weight: 700;
@@ -101,6 +97,7 @@ h1 {
   text-wrap: balance;
 }
 
+h1 span,
 .greeting span {
   display: block;
   font-size: 1.9em;
@@ -347,16 +344,10 @@ dt {
   h1,
   .greeting {
     width: 100%;
+    font-size: min(3.25rem, 9vh);
   }
 
-  h1 {
-    font-size: min(3.5rem, 10vh);
-  }
-
-  .greeting {
-    font-size: min(3.25rem, 8vh);
-  }
-
+  h1 span,
   .greeting span {
     display: inline;
     font-size: 1em;
