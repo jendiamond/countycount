@@ -15,9 +15,10 @@ export const signIn = async () => tellUser({ uid: 'demo', email: 'demo@example.c
 
 export const leave = async () => tellUser(null);
 
-export function watchEntries(uid, kind, date, onChange) {
+export function watchEntries(uid, kind, dates, onChange) {
+  const inDates = (entry) => !dates || (entry.date >= dates.first && entry.date <= dates.last);
   const tell = () => onChange(
-    [...entries.values()].filter((entry) => entry.kind === kind && (!date || entry.date === date)),
+    [...entries.values()].filter((entry) => entry.kind === kind && inDates(entry)),
   );
   watchers.add(tell);
   tell();

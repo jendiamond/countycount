@@ -82,6 +82,22 @@ export function dayPath({ year, month, day }) {
   return `/${MONTHS[month - 1].toLowerCase()}/${pad(day)}/${year}`;
 }
 
+// The address of a month's log, such as /january/2027.
+export function monthPath({ year, month }) {
+  return `/${MONTHS[month - 1].toLowerCase()}/${year}`;
+}
+
+export function moveMonth({ year, month }, step) {
+  const { year: newYear, month: newMonth } = moveDay({ year, month: month + step, day: 1 }, 0);
+  return { year: newYear, month: newMonth };
+}
+
+// Turns 2027-01-05 back into its parts.
+export function parseDate(date) {
+  const [year, month, day] = date.split('-').map(Number);
+  return { year, month, day };
+}
+
 // The day before (-1) or after (1). Plain calendar math, so it uses UTC throughout.
 export function moveDay({ year, month, day }, step) {
   const moved = new Date(Date.UTC(year, month - 1, day + step));

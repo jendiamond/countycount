@@ -32,11 +32,11 @@ export function signIn() {
 export const leave = () => signOut(auth);
 
 // Calls onChange with the entries now and after every change. Returns a stop function.
-// With a date, only that day's entries.
-export function watchEntries(uid, kind, date, onChange, onError) {
+// With dates, only entries from the first to the last of them.
+export function watchEntries(uid, kind, dates, onChange, onError) {
   const all = entriesOf(uid, kind);
   return onSnapshot(
-    date ? query(all, where('date', '==', date)) : all,
+    dates ? query(all, where('date', '>=', dates.first), where('date', '<=', dates.last)) : all,
     { includeMetadataChanges: true },
     (snapshot) => onChange(snapshot.docs.map((entry) => ({
       ...entry.data(),
