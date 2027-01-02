@@ -1,13 +1,15 @@
 <script setup>
-import { ref } from 'vue';
+import { computed, ref } from 'vue';
 import EntryList from './EntryList.vue';
 import SignIn from './SignIn.vue';
-import { today } from './time.js';
+import { openGoalYear } from './time.js';
 import { useAccount } from './useAccount.js';
 import { useEntries } from './useEntries.js';
 
-// Goals are written on the front page (`editable`) and shown on the other pages.
-defineProps({
+// One year's goals. They are written on the front page (`editable`), and only while
+// that year is open. After that they can't be added to or deleted.
+const props = defineProps({
+  year: { type: Number, required: true },
   now: { type: Number, required: true },
   editable: { type: Boolean, default: false },
 });
@@ -15,24 +17,36 @@ defineProps({
 const { user } = useAccount();
 const { entries, problem, add, remove } = useEntries('goals');
 const editing = ref(false); // shows the goals one by one, so they can be deleted
+
+// The first goals were saved without a year. They are for 2027.
+const goals = computed(() => entries.value?.filter((goal) => (goal.year ?? 2027) === props.year) ?? null);
+
+const isOpen = computed(() => openGoalYear(props.now) === props.year);
+const canEdit = computed(() => props.editable && isOpen.value);
+const empty = computed(() => {
+  if (canEdit.value) return 'No goals yet.';
+  return isOpen.value ? 'No goals yet. Add them on the HOME page.' : `No goals were set for ${props.year}.`;
+});
 </script>
 
 <template>
   <section class="log">
-    <h2>GOALS FOR {{ today(now).year }}</h2>
-    <EntryList
-      v-if="user"
-      :label="editable ? 'Add a goal' : ''"
-      :empty="editable ? 'No goals yet.' : 'No goals yet. Add them on the HOME page.'"
-      :block="!editing"
-      :entries="entries"
-      :problem="problem"
-      @add="add"
-      @remove="remove"
-    />
+    <h2>GOALS FOR {{ year }}</h2>
+    <template v-if="user">
+      <EntryList
+        :label="canEdit ? 'Add a goal' : ''"
+        :empty="empty"
+        :block="!(canEdit && editing)"
+        :entries="goals"
+        :problem="problem"
+        @add="(text) => add(text, { year })"
+        @remove="remove"
+      />
+      <button v-if="canEdit && goals?.length" class="edit" type="button" @click="editing = !editing">
+        {{ editing ? 'Done' : 'Edit goals' }}
+      </button>
+      <p v-if="canEdit" class="quiet">You can add and delete goals through January 7. Then they're set for the year.</p>
+    </template>
     <SignIn v-else reason="Sign in to see your goals. Each person sees only their own." />
-    <button v-if="editable && user && entries?.length" class="edit" type="button" @click="editing = !editing">
-      {{ editing ? 'Done' : 'Edit goals' }}
-    </button>
   </section>
 </template>

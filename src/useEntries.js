@@ -27,9 +27,10 @@ export function useEntries(kind, from = ref(null), to = from) {
 
   onScopeDispose(() => stop());
 
-  async function add(text) {
+  // `extra` is anything else to save with it, such as a goal's year.
+  async function add(text, extra = {}) {
     problem.value = '';
-    const entry = { text, created: Date.now() };
+    const entry = { text, created: Date.now(), ...extra };
     if (from.value) entry.date = from.value;
     try {
       await getBackend().addEntry(user.value.uid, kind, entry);

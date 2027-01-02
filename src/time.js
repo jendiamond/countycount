@@ -75,6 +75,16 @@ export function timeLeft(target, now) {
   };
 }
 
+// The year whose goals can be added or deleted right now, or null when they are locked.
+// A year's goals are open from December 1 of the year before through January 7.
+// firestore.rules has the same dates, so change both together.
+export function openGoalYear(now) {
+  const { year, month, day } = today(now);
+  if (month === 12) return year + 1;
+  if (month === 1 && day <= 7) return year;
+  return null;
+}
+
 const pad = (number) => String(number).padStart(2, '0');
 
 // The address of a day's page, such as /january/01/2027.
