@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { getMonthCountdown, getStatus, startOfMonth, timeLeft } from '../src/time.js';
+import { getMonthStatus, getStatus, ordinal, startOfMonth, timeLeft } from '../src/time.js';
 
 const at = (iso) => Date.parse(iso);
 const names = (status) => status.countdowns.map((c) => c.name);
@@ -46,22 +46,34 @@ test('month starts follow daylight saving time', () => {
   assert.equal(startOfMonth(2027, 12), at('2027-12-01T00:00:00-08:00'));
 });
 
-test('each month page counts down to the right moment', () => {
+test('the current month counts up, one day at a time', () => {
+  const dayOf = (iso, month) => getMonthStatus(at(iso), month).day;
+  assert.equal(dayOf('2027-01-01T00:00:00-08:00', 1), '1st');
+  assert.equal(dayOf('2027-01-01T23:59:59-08:00', 1), '1st');
+  assert.equal(dayOf('2027-01-02T00:00:00-08:00', 1), '2nd');
+  assert.equal(dayOf('2027-01-31T23:59:59-08:00', 1), '31st');
+  assert.equal(dayOf('2027-02-01T00:00:00-08:00', 2), '1st');
+});
+
+test('the other months count down', () => {
   const now = at('2027-03-15T12:00:00-07:00');
-  assert.deepEqual(getMonthCountdown(now, 3), {
-    title: 'Time left in March', target: at('2027-04-01T00:00:00-07:00'),
+  assert.deepEqual(getMonthStatus(now, 12), {
+    name: 'December',
+    title: 'Countdown to December',
+    target: at('2027-12-01T00:00:00-08:00'),
   });
-  assert.deepEqual(getMonthCountdown(now, 12), {
-    title: 'Countdown to December', target: at('2027-12-01T00:00:00-08:00'),
-  });
-  assert.deepEqual(getMonthCountdown(now, 1), {
-    title: 'Countdown to January 2028', target: at('2028-01-01T00:00:00-08:00'),
+  assert.deepEqual(getMonthStatus(now, 1), {
+    name: 'January',
+    title: 'Countdown to January 2028',
+    target: at('2028-01-01T00:00:00-08:00'),
   });
 });
 
-test('the December page ends at the new year', () => {
-  assert.equal(
-    getMonthCountdown(at('2027-12-31T23:00:00-08:00'), 12).target,
-    at('2028-01-01T00:00:00-08:00'),
-  );
+test('day endings are right all month', () => {
+  const special = {
+    1: 'st', 2: 'nd', 3: 'rd', 21: 'st', 22: 'nd', 23: 'rd', 31: 'st',
+  };
+  for (let day = 1; day <= 31; day++) {
+    assert.equal(ordinal(day), `${day}${special[day] ?? 'th'}`);
+  }
 });

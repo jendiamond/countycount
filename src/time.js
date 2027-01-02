@@ -41,19 +41,25 @@ export function getStatus(now) {
   return { year, isNewYearsDay: month === 1 && day === 1, countdowns };
 }
 
-// What a month's own page counts down to.
-export function getMonthCountdown(now, month) {
-  const { year, month: thisMonth } = laParts(now);
+// 1 becomes 1st, 2 becomes 2nd, 11 becomes 11th.
+export function ordinal(number) {
+  const isTeen = number >= 11 && number <= 13;
+  const ending = isTeen ? 'th' : ({ 1: 'st', 2: 'nd', 3: 'rd' }[number % 10] ?? 'th');
+  return `${number}${ending}`;
+}
+
+// What a month's own page shows: the day we are on during that month,
+// and a countdown to it the rest of the year.
+export function getMonthStatus(now, month) {
+  const { year, month: thisMonth, day } = laParts(now);
   const name = MONTHS[month - 1];
 
-  if (month === thisMonth) {
-    return { title: `Time left in ${name}`, target: startOfMonth(year, month + 1) };
-  }
+  if (month === thisMonth) return { name, day: ordinal(day) };
   if (month > thisMonth) {
-    return { title: `Countdown to ${name}`, target: startOfMonth(year, month) };
+    return { name, title: `Countdown to ${name}`, target: startOfMonth(year, month) };
   }
   // Already over this year, so count down to the next one.
-  return { title: `Countdown to ${name} ${year + 1}`, target: startOfMonth(year + 1, month) };
+  return { name, title: `Countdown to ${name} ${year + 1}`, target: startOfMonth(year + 1, month) };
 }
 
 // Rounds up, so the count reads 1 until the exact moment of midnight.
