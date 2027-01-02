@@ -24,6 +24,6 @@ const status = computed(() => getStatus(props.now));
     :now="now"
     :big="status.countdowns.length === 1"
   />
-  <GoalList editable />
+  <GoalList editable :now="now" />
   <SignedInAs />
 </template>

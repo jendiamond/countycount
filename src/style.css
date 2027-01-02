@@ -258,6 +258,7 @@ h2 {
 }
 
 .log li button,
+.log .edit,
 .account button {
   min-height: 44px;
   padding: 0 4px;
@@ -268,6 +269,14 @@ h2 {
   font-size: 0.9375rem;
   text-decoration: underline;
   cursor: pointer;
+}
+
+.block {
+  overflow-wrap: anywhere;
+}
+
+.log .edit {
+  justify-self: center;
 }
 
 .account {
