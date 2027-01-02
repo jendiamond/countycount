@@ -1,0 +1,32 @@
+rules_version = '2';
+// A Firebase project has one set of rules, so this file covers cardycards and countycount.
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isOwner(uid) {
+      return request.auth != null && request.auth.uid == uid;
+    }
+
+    // cardycards: each signed-in person can read and write only their own cards.
+    match /users/{uid}/cards/{cardId} {
+      allow read, write: if isOwner(uid);
+    }
+
+    // countycount: each signed-in person can read and write only their own activities.
+    match /users/{uid}/activities/{activityId} {
+      allow read, delete: if isOwner(uid);
+      allow create, update: if isOwner(uid)
+        && request.resource.data.keys().hasOnly(['date', 'text', 'created'])
+        && request.resource.data.date is string
+        && request.resource.data.date.matches('^[0-9]{4}-[0-9]{2}-[0-9]{2}$')
+        && request.resource.data.text is string
+        && request.resource.data.text.size() > 0
+        && request.resource.data.text.size() <= 500
+        && request.resource.data.created is number;
+    }
+
+    // Everything else is closed.
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

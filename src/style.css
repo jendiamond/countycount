@@ -125,6 +125,131 @@ h2 {
   color: var(--gold);
 }
 
+.day-count small {
+  display: block;
+  margin-top: 4px;
+  color: var(--muted);
+  font-size: 1rem;
+  font-weight: 400;
+}
+
+.day-links {
+  display: flex;
+  justify-content: center;
+  gap: 24px;
+  width: 100%;
+}
+
+.day-links a {
+  padding: 10px;
+  color: var(--text);
+}
+
+/* The activity log */
+.log {
+  display: grid;
+  gap: 16px;
+  width: 100%;
+  max-width: 480px;
+  line-height: 1.4;
+}
+
+.log form {
+  display: grid;
+  gap: 8px;
+  text-align: left;
+}
+
+.log label {
+  font-weight: 600;
+}
+
+.add {
+  display: flex;
+  gap: 8px;
+}
+
+/* The text stays 16px, so iPhones don't zoom in when you type. */
+.add input {
+  flex: 1;
+  min-width: 0;
+  height: 48px;
+  padding: 0 14px;
+  border: 1px solid var(--muted);
+  border-radius: 12px;
+  background: transparent;
+  color: var(--text);
+  font: inherit;
+}
+
+.main-button {
+  justify-self: center;
+  height: 48px;
+  padding: 0 20px;
+  border: 0;
+  border-radius: 12px;
+  background: var(--gold);
+  color: var(--night);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.log ul {
+  padding: 0;
+  list-style: none;
+  text-align: left;
+}
+
+.log li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  border-top: 1px solid #ffffff26;
+}
+
+.log li span {
+  min-width: 0;
+  padding: 10px 0;
+  overflow-wrap: anywhere;
+}
+
+.log em,
+.quiet {
+  color: var(--muted);
+}
+
+.log li button,
+.account button {
+  min-height: 44px;
+  padding: 0 4px;
+  border: 0;
+  background: none;
+  color: var(--muted);
+  font: inherit;
+  font-size: 0.9375rem;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.account {
+  font-size: 0.9375rem;
+}
+
+.problem {
+  padding: 12px;
+  border: 1px solid var(--gold);
+  border-radius: 12px;
+}
+
+button:focus-visible,
+input:focus-visible,
+.day-links a:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 2px;
+}
+
 dl {
   display: flex;
   justify-content: center;

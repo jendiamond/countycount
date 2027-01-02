@@ -1,6 +1,8 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { getMonthStatus, getStatus, ordinal, startOfMonth, timeLeft } from '../src/time.js';
+import {
+  dayPath, describeDay, getMonthStatus, getStatus, isRealDay, moveDay, ordinal, startOfMonth, timeLeft, today,
+} from '../src/time.js';
 
 const at = (iso) => Date.parse(iso);
 const names = (status) => status.countdowns.map((c) => c.name);
@@ -76,4 +78,26 @@ test('day endings are right all month', () => {
   for (let day = 1; day <= 31; day++) {
     assert.equal(ordinal(day), `${day}${special[day] ?? 'th'}`);
   }
+});
+
+test('the link for today changes at LA midnight', () => {
+  assert.equal(dayPath(today(at('2027-01-01T23:59:59-08:00'))), '/january/01/2027');
+  assert.equal(dayPath(today(at('2027-01-02T00:00:00-08:00'))), '/january/02/2027');
+});
+
+test('moving a day crosses months and years', () => {
+  assert.deepEqual(moveDay({ year: 2027, month: 1, day: 1 }, -1), { year: 2026, month: 12, day: 31 });
+  assert.deepEqual(moveDay({ year: 2028, month: 2, day: 28 }, 1), { year: 2028, month: 2, day: 29 });
+});
+
+test('days that do not exist are turned away', () => {
+  assert.equal(isRealDay({ year: 2027, month: 2, day: 29 }), false);
+  assert.equal(isRealDay({ year: 2028, month: 2, day: 29 }), true);
+  assert.equal(isRealDay({ year: 2027, month: 1, day: 0 }), false);
+});
+
+test('describes a day', () => {
+  assert.deepEqual(describeDay({ year: 2027, month: 1, day: 1 }), {
+    date: '2027-01-01', ordinal: '1st', monthName: 'January', weekday: 'Friday',
+  });
 });

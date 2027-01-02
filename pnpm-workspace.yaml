@@ -1,0 +1,4 @@
+# These two packages ask to run a setup script when installed. This site works without them.
+allowBuilds:
+  '@firebase/util': false
+  protobufjs: false

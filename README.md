@@ -17,6 +17,17 @@ To see midnight without waiting, pretend it is another time (this only works wit
 
 http://localhost:5195/?now=2026-12-31T23:59:45-08:00
 
+## The activity log
+
+Each day has a page, such as `/january/01/2027`, where you sign in with Google and add what you did. Entries are kept in Firebase's database, in the same project as cardycards, and `firestore.rules` lets each person see only their own.
+
+| Command | What it does |
+| --- | --- |
+| `pnpm demo` | Opens it with a **pretend person**, at http://localhost:5197. Nothing is saved. |
+| `pnpm dev` | Opens it with **your real log** once you sign in. Changes are saved for real. |
+
+A Firebase project has one set of database rules, so `firestore.rules` covers cardycards too. Keep both parts when changing it.
+
 ## Test and build
 
 ```bash
@@ -29,6 +40,11 @@ pnpm build
 - `src/App.vue`: what every page shares (the links and the heading)
 - `src/HomePage.vue`: the front page
 - `src/MonthPage.vue`: the page for a month, such as `/january`
+- `src/DayPage.vue`: the page for one day
+- `src/DayLog.vue`: the sign-in button and the list of activities
+- `src/useDayLog.js`: who is signed in, and adding and deleting
+- `src/backend/`: `firebase.js` (the real log) and `demo.js` (the pretend one)
+- `firestore.rules`: who can read and write what in the database
 - `src/router.js`: which address shows which page
 - `src/SiteNav.vue`: the row of links
 - `src/Countdown.vue`: one countdown
