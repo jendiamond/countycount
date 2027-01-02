@@ -25,8 +25,8 @@ export function watchEntries(uid, kind, dates, onChange) {
   return () => watchers.delete(tell);
 }
 
-export async function addEntry(uid, kind, entry) {
-  const id = `demo${nextId++}`;
+export async function addEntry(uid, kind, entry, givenId) {
+  const id = givenId ?? `demo${nextId++}`;
   entries.set(id, { ...entry, kind, id, saving: false });
   tellWatchers();
 }

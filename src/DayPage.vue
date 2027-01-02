@@ -1,6 +1,7 @@
 <script setup>
 import { computed } from 'vue';
 import DayLog from './DayLog.vue';
+import EverydayList from './EverydayList.vue';
 import GoalList from './GoalList.vue';
 import SignedInAs from './SignedInAs.vue';
 import { dayPath, describeDay, monthPath, moveDay, today } from './time.js';
@@ -28,7 +29,10 @@ const hasNext = computed(() => shown.value.date < current.value);
     <small>{{ shown.weekday }}, {{ year }}</small>
   </h2>
   <p v-if="isFuture">This day hasn't started yet.</p>
-  <DayLog v-else :date="shown.date" />
+  <template v-else>
+    <DayLog :date="shown.date" />
+    <EverydayList hide-date :date="shown.date" />
+  </template>
   <div class="day-links">
     <RouterLink :to="dayPath(moveDay(props, -1))">← Day before</RouterLink>
     <RouterLink v-if="hasNext" :to="dayPath(moveDay(props, 1))">Day after →</RouterLink>

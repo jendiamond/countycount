@@ -1,10 +1,11 @@
 <script setup>
 import { computed } from 'vue';
 import Countdown from './Countdown.vue';
+import EverydayList from './EverydayList.vue';
 import GoalList from './GoalList.vue';
 import NewYearGreeting from './NewYearGreeting.vue';
 import SignedInAs from './SignedInAs.vue';
-import { getStatus, openGoalYear } from './time.js';
+import { describeDay, getStatus, openGoalYear, today } from './time.js';
 import { useAccount } from './useAccount.js';
 
 const props = defineProps({
@@ -32,5 +33,6 @@ const goalYears = computed(() => {
     :big="status.isDecember"
   />
   <GoalList v-for="year in goalYears" :key="year" editable :year="year" :now="now" />
+  <EverydayList editable :date="describeDay(today(now)).date" />
   <SignedInAs />
 </template>

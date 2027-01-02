@@ -1,6 +1,8 @@
 <script setup>
 import { computed, reactive } from 'vue';
+import EverydayList from './EverydayList.vue';
 import GoalList from './GoalList.vue';
+import MonthTracker from './MonthTracker.vue';
 import SignedInAs from './SignedInAs.vue';
 import SignIn from './SignIn.vue';
 import { groupByDay } from './monthLog.js';
@@ -43,11 +45,12 @@ const hasNext = computed(() => {
 <template>
   <h2 class="month-title">{{ name }} {{ year }}</h2>
 
+  <MonthTracker v-if="user" :year="year" :month="month" :now="now" />
   <section class="log" :aria-label="`${name} ${year}`">
     <SignIn v-if="!user" reason="Sign in to look back at your month. Each person sees only their own." />
     <p v-else-if="problem" class="problem" role="alert">{{ problem }}</p>
     <p v-else-if="days === null" class="quiet">Loading…</p>
-    <p v-else-if="days.length === 0" class="quiet">Nothing logged in {{ name }} {{ year }}.</p>
+    <p v-else-if="days.length === 0" class="quiet">No intentions written in {{ name }} {{ year }}.</p>
     <article v-for="day in days" v-else :key="day.date" class="past-day">
       <h3><RouterLink :to="day.path">{{ day.title }}</RouterLink></h3>
       <template v-if="day.intentions.length">
@@ -66,5 +69,6 @@ const hasNext = computed(() => {
     <RouterLink v-if="hasNext" :to="monthPath(moveMonth(props, 1))">Month after →</RouterLink>
   </div>
   <GoalList v-if="user" :year="year" :now="now" />
+  <EverydayList :date="describeDay(today(now)).date" />
   <SignedInAs />
 </template>

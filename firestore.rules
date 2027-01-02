@@ -39,6 +39,24 @@ service cloud.firestore {
         && request.resource.data.get('done', false) is bool;
     }
 
+    // countycount: and only their own things to do everyday.
+    match /users/{uid}/habits/{habitId} {
+      allow read, delete: if isOwner(uid);
+      allow create: if isOwner(uid)
+        && request.resource.data.keys().hasOnly(['text', 'created'])
+        && isText(request.resource.data.text)
+        && request.resource.data.created is number;
+    }
+
+    // countycount: and only their own check marks, at most one for each habit and day.
+    match /users/{uid}/checks/{checkId} {
+      allow read, delete: if isOwner(uid);
+      allow create, update: if isOwner(uid)
+        && isDayEntry(request.resource.data, ['date', 'text', 'created', 'habit'])
+        && request.resource.data.habit is string
+        && checkId == request.resource.data.date + '_' + request.resource.data.habit;
+    }
+
     // A year's goals are open from December 1 of the year before through January 7.
     // Los Angeles is 8 hours behind UTC on both dates. src/time.js has the same dates.
     function goalsAreOpen(year) {

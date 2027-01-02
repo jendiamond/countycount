@@ -18,7 +18,7 @@ const app = initializeApp({
 const auth = getAuth(app);
 const db = getFirestore(app);
 
-// kind is 'intentions', 'activities' or 'goals'.
+// kind is one of the kinds in useEntries.js.
 const entriesOf = (uid, kind) => collection(db, 'users', uid, kind);
 
 export const watchUser = (onUser) => onAuthStateChanged(auth, onUser);
@@ -47,7 +47,10 @@ export function watchEntries(uid, kind, dates, onChange, onError) {
   );
 }
 
-export const addEntry = (uid, kind, entry) => setDoc(doc(entriesOf(uid, kind)), entry);
+export function addEntry(uid, kind, entry, id) {
+  const all = entriesOf(uid, kind);
+  return setDoc(id ? doc(all, id) : doc(all), entry);
+}
 
 // changes is only what is different, such as { done: true }.
 export const changeEntry = (uid, kind, id, changes) => updateDoc(doc(entriesOf(uid, kind), id), changes);
