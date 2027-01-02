@@ -29,17 +29,15 @@ export function startOfMonth(year, month) {
   return today(summer).hour === 0 ? summer : Date.UTC(year, month - 1, 1, 8);
 }
 
-// What to show at a given moment.
+// What the front page shows at a given moment.
 export function getStatus(now) {
   const { year, month, day } = today(now);
-  const countdowns = [{ name: String(year + 1), target: startOfMonth(year + 1, 1) }];
-
-  // In December the next month starts at the new year, so one countdown covers both.
-  if (month !== 12) {
-    countdowns.push({ name: MONTHS[month], target: startOfMonth(year, month + 1) });
-  }
-
-  return { year, isNewYearsDay: month === 1 && day === 1, countdowns };
+  return {
+    year,
+    isNewYearsDay: month === 1 && day === 1,
+    isDecember: month === 12,
+    nextYear: startOfMonth(year + 1, 1),
+  };
 }
 
 // 1 becomes 1st, 2 becomes 2nd, 11 becomes 11th.

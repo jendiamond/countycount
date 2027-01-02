@@ -1,5 +1,6 @@
 <script setup>
 import { computed, ref } from 'vue';
+import AddEntry from './AddEntry.vue';
 import EntryList from './EntryList.vue';
 import SignIn from './SignIn.vue';
 import { openGoalYear } from './time.js';
@@ -34,17 +35,17 @@ const empty = computed(() => {
     <h2>GOALS FOR {{ year }}</h2>
     <template v-if="user">
       <EntryList
-        :label="canEdit ? 'Add a goal' : ''"
+        :removable="canEdit"
         :empty="empty"
         :block="!(canEdit && editing)"
         :entries="goals"
         :problem="problem"
-        @add="(text) => add(text, { year })"
         @remove="remove"
       />
       <button v-if="canEdit && goals?.length" class="edit" type="button" @click="editing = !editing">
         {{ editing ? 'Done' : 'Edit goals' }}
       </button>
+      <AddEntry v-if="canEdit" label="Add a goal" @add="(text) => add(text, { year })" />
       <p v-if="canEdit" class="quiet">You can add and delete goals through January 7. Then they're set for the year.</p>
     </template>
     <SignIn v-else reason="Sign in to see your goals. Each person sees only their own." />
