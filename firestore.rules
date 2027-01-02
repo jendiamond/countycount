@@ -36,13 +36,25 @@ service cloud.firestore {
       allow create, update: if isOwner(uid) && isDayEntry(request.resource.data);
     }
 
-    // countycount: and only their own goals.
+    // A year's goals are open from December 1 of the year before through January 7.
+    // Los Angeles is 8 hours behind UTC on both dates. src/time.js has the same dates.
+    function goalsAreOpen(year) {
+      return request.time >= timestamp.date(year - 1, 12, 1) + duration.value(8, 'h')
+        && request.time < timestamp.date(year, 1, 8) + duration.value(8, 'h');
+    }
+
+    // countycount: and only their own goals. Once the year's goals close, they can't be
+    // added to or deleted. Goals are never changed in place, so updates stay closed.
     match /users/{uid}/goals/{goalId} {
-      allow read, delete: if isOwner(uid);
-      allow create, update: if isOwner(uid)
-        && request.resource.data.keys().hasOnly(['text', 'created'])
+      allow read: if isOwner(uid);
+      allow create: if isOwner(uid)
+        && request.resource.data.keys().hasOnly(['year', 'text', 'created'])
+        && request.resource.data.year is int
+        && goalsAreOpen(request.resource.data.year)
         && isText(request.resource.data.text)
         && request.resource.data.created is number;
+      // The first goals were saved without a year. They are for 2027.
+      allow delete: if isOwner(uid) && goalsAreOpen(resource.data.get('year', 2027));
     }
 
     // Everything else is closed.

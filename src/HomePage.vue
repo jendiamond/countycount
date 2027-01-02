@@ -3,13 +3,22 @@ import { computed } from 'vue';
 import Countdown from './Countdown.vue';
 import GoalList from './GoalList.vue';
 import SignedInAs from './SignedInAs.vue';
-import { getStatus } from './time.js';
+import { getStatus, openGoalYear } from './time.js';
+import { useAccount } from './useAccount.js';
 
 const props = defineProps({
   now: { type: Number, required: true },
 });
 
+const { user } = useAccount();
 const status = computed(() => getStatus(props.now));
+
+// In December, next year's goals show below this year's.
+const goalYears = computed(() => {
+  const { year } = status.value;
+  const hasNextYear = user.value && openGoalYear(props.now) === year + 1;
+  return hasNextYear ? [year, year + 1] : [year];
+});
 </script>
 
 <template>
@@ -24,6 +33,6 @@ const status = computed(() => getStatus(props.now));
     :now="now"
     :big="status.countdowns.length === 1"
   />
-  <GoalList editable :now="now" />
+  <GoalList v-for="year in goalYears" :key="year" editable :year="year" :now="now" />
   <SignedInAs />
 </template>

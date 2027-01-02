@@ -35,6 +35,6 @@ const hasNext = computed(() => shown.value.date < current.value);
     <RouterLink class="whole-month" :to="monthPath(props)">See all of {{ shown.monthName }}</RouterLink>
   </div>
   <!-- When signed out, the log above already has the sign-in button. -->
-  <GoalList v-if="user" :now="now" />
+  <GoalList v-if="user" :year="year" :now="now" />
   <SignedInAs />
 </template>

@@ -3,7 +3,7 @@ import { test } from 'node:test';
 import { groupByDay } from '../src/monthLog.js';
 import {
   dayPath, describeDay, getMonthStatus, getStatus, isRealDay, monthPath, moveDay, moveMonth,
-  ordinal, parseDate, startOfMonth, timeLeft, today,
+  openGoalYear, ordinal, parseDate, startOfMonth, timeLeft, today,
 } from '../src/time.js';
 
 const at = (iso) => Date.parse(iso);
@@ -123,4 +123,15 @@ test('a month is sorted into days, without the empty ones', () => {
   assert.deepEqual(days[0].intentions, []);
   assert.deepEqual(days[1].intentions.map((e) => e.text), ['Rest']);
   assert.deepEqual(days[1].activities.map((e) => e.text), ['Napped', 'Read']);
+});
+
+test('goals are open from December 1 through January 7', () => {
+  const open = (iso) => openGoalYear(at(iso));
+  assert.equal(open('2027-01-02T12:00:00-08:00'), 2027);
+  assert.equal(open('2027-01-07T23:59:59-08:00'), 2027);
+  assert.equal(open('2027-01-08T00:00:00-08:00'), null);
+  assert.equal(open('2027-07-04T12:00:00-07:00'), null);
+  assert.equal(open('2027-11-30T23:59:59-08:00'), null);
+  assert.equal(open('2027-12-01T00:00:00-08:00'), 2028);
+  assert.equal(open('2028-01-01T00:00:00-08:00'), 2028);
 });
