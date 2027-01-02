@@ -1,6 +1,6 @@
 # countycount
 
-Countdown app in VueJS. It counts down to midnight in Los Angeles on New Year's Eve, says Happy New Year, then counts down to the next year and the next month.
+Countdown app in VueJS. It counts down to midnight in Los Angeles on New Year's Eve, says Happy New Year, then counts down to the next year. Each month has its own page with its own countdown.
 
 ## Run it
 
@@ -45,7 +45,7 @@ pnpm build
 - `src/monthLog.js`: sorts a month's entries into days
 - `src/DayLog.vue`: a day's intentions and activities
 - `src/GoalList.vue`: the goals
-- `src/EntryList.vue`: the list and the Add box that intentions, activities and goals all use
+- `src/EntryList.vue` and `src/AddEntry.vue`: the list and the Add box that intentions, activities and goals all use
 - `src/SignIn.vue` and `src/SignedInAs.vue`: signing in and out
 - `src/useAccount.js`: who is signed in
 - `src/useEntries.js`: loading, adding and deleting

@@ -1,5 +1,6 @@
 <script setup>
 import { reactive, toRef } from 'vue';
+import AddEntry from './AddEntry.vue';
 import EntryList from './EntryList.vue';
 import SignIn from './SignIn.vue';
 import { useAccount } from './useAccount.js';
@@ -20,22 +21,22 @@ const activities = reactive(useEntries('activities', date));
 <template>
   <template v-if="user">
     <section class="log" aria-label="Intentions">
+      <AddEntry label="Intentions for the day" @add="intentions.add" />
       <EntryList
-        label="Intentions for the day"
+        removable
         empty="No intentions for this day yet."
         :entries="intentions.entries"
         :problem="intentions.problem"
-        @add="intentions.add"
         @remove="intentions.remove"
       />
     </section>
     <section class="log" aria-label="Activities">
+      <AddEntry label="What did you do?" @add="activities.add" />
       <EntryList
-        label="What did you do?"
+        removable
         empty="Nothing logged for this day yet."
         :entries="activities.entries"
         :problem="activities.problem"
-        @add="activities.add"
         @remove="activities.remove"
       />
     </section>

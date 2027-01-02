@@ -25,13 +25,12 @@ const goalYears = computed(() => {
   <p v-if="status.isNewYearsDay" class="greeting">
     Happy New Year Kel, Ben, Dave, Lars & Jen! <span>{{ status.year }}</span>
   </p>
+  <!-- In December the countdown fills the phone, ready for New Year's Eve. -->
   <Countdown
-    v-for="countdown in status.countdowns"
-    :key="countdown.target"
-    :title="`Countdown to ${countdown.name}`"
-    :target="countdown.target"
+    :title="`Countdown to ${status.year + 1}`"
+    :target="status.nextYear"
     :now="now"
-    :big="status.countdowns.length === 1"
+    :big="status.isDecember"
   />
   <GoalList v-for="year in goalYears" :key="year" editable :year="year" :now="now" />
   <SignedInAs />
