@@ -74,6 +74,7 @@ export function timeLeft(target, now) {
 }
 
 // The year whose goals can be added or deleted right now, or null when they are locked.
+// The things to do everyday are locked at the same times.
 // A year's goals are open from December 1 of the year before through January 7.
 // firestore.rules has the same dates, so change both together.
 export function openGoalYear(now) {

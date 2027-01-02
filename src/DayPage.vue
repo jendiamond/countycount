@@ -31,7 +31,7 @@ const hasNext = computed(() => shown.value.date < current.value);
   <p v-if="isFuture">This day hasn't started yet.</p>
   <template v-else>
     <DayLog :date="shown.date" />
-    <EverydayList hide-date :date="shown.date" />
+    <EverydayList hide-date :now="now" :date="shown.date" />
   </template>
   <div class="day-links">
     <RouterLink :to="dayPath(moveDay(props, -1))">← Day before</RouterLink>

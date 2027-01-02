@@ -69,6 +69,6 @@ const hasNext = computed(() => {
     <RouterLink v-if="hasNext" :to="monthPath(moveMonth(props, 1))">Month after →</RouterLink>
   </div>
   <GoalList v-if="user" :year="year" :now="now" />
-  <EverydayList :date="describeDay(today(now)).date" />
+  <EverydayList :now="now" :date="describeDay(today(now)).date" />
   <SignedInAs />
 </template>
