@@ -27,6 +27,12 @@ const links = computed(() => {
       to: pathFor(index + 1, date),
       current: route.meta.month === index + 1,
     })),
+    {
+      text: String(date.year + 1),
+      label: `Countdown to ${date.year + 1}`,
+      to: '/countdown',
+      current: route.path === '/countdown',
+    },
   ];
 });
 </script>
