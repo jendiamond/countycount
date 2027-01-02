@@ -12,7 +12,7 @@ const year = computed(() => getStatus(now.value).year);
 </script>
 
 <template>
-  <SiteNav />
+  <SiteNav :now="now" />
   <main>
     <h1>{{ year }} is going great!</h1>
     <RouterView :now="now" />
