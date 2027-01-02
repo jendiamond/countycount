@@ -18,7 +18,7 @@ const app = initializeApp({
 const auth = getAuth(app);
 const db = getFirestore(app);
 
-// kind is 'activities' or 'goals'.
+// kind is 'intentions', 'activities' or 'goals'.
 const entriesOf = (uid, kind) => collection(db, 'users', uid, kind);
 
 export const watchUser = (onUser) => onAuthStateChanged(auth, onUser);

@@ -145,7 +145,7 @@ h2 {
   color: var(--text);
 }
 
-/* Activities and goals */
+/* Intentions, activities and goals */
 .log {
   display: grid;
   gap: 16px;
