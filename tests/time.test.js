@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { groupByDay } from '../src/monthLog.js';
+import { groupByDay, trackMonth } from '../src/monthLog.js';
 import {
   dayPath, describeDay, getMonthStatus, getStatus, isRealDay, monthPath, moveDay, moveMonth,
   openGoalYear, ordinal, parseDate, startOfMonth, timeLeft, today,
@@ -130,4 +130,32 @@ test('goals are open from December 1 through January 7', () => {
   assert.equal(open('2027-11-30T23:59:59-08:00'), null);
   assert.equal(open('2027-12-01T00:00:00-08:00'), 2028);
   assert.equal(open('2028-01-01T00:00:00-08:00'), 2028);
+});
+
+test('the tracker shows which days each thing was done', () => {
+  const habits = [
+    { id: 'a', text: 'Walk', created: at('2027-01-02T23:30:00-08:00') },
+    { id: 'b', text: 'Later', created: at('2027-02-01T00:00:00-08:00') },
+  ];
+  const checks = [
+    { habit: 'a', text: 'Walk', date: '2027-01-03' },
+    { habit: 'gone', text: 'Deleted', date: '2027-01-01' },
+  ];
+  const rows = trackMonth(habits, checks, { year: 2027, month: 1 }, '2027-01-05');
+  assert.deepEqual(rows.map((row) => row.text), ['Walk', 'Deleted']);
+  assert.equal(rows[0].days.length, 31);
+  assert.deepEqual(
+    rows[0].days.slice(0, 6).map((day) => day.state),
+    ['open', 'missed', 'done', 'missed', 'open', 'open'],
+  );
+  assert.equal(rows[1].days[0].state, 'done');
+  assert.equal(rows[1].days[1].state, 'open');
+});
+
+test('the tracker has the right number of days, even in a leap year', () => {
+  const habits = [{ id: 'a', text: 'Walk', created: at('2027-01-01T12:00:00-08:00') }];
+  const days = (year, month) => trackMonth(habits, [], { year, month }, '2029-01-01')[0].days.length;
+  assert.equal(days(2027, 2), 28);
+  assert.equal(days(2028, 2), 29);
+  assert.equal(days(2027, 12), 31);
 });

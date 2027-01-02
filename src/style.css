@@ -277,6 +277,57 @@ h2 {
   text-decoration: line-through;
 }
 
+.log h2 small {
+  display: block;
+  margin-top: 4px;
+  color: var(--muted);
+  font-size: 0.9375rem;
+  font-weight: 400;
+}
+
+/* The month's tracker: one numbered square for each day. */
+.tracker h3 {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 8px;
+  font-size: 1.125rem;
+  font-weight: 600;
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+
+.tracker h3 span {
+  flex: none;
+  color: var(--gold);
+}
+
+.tracker-days {
+  display: grid;
+  grid-template-columns: repeat(11, 1fr);
+  gap: 4px;
+}
+
+.tracker-days span {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  color: var(--muted);
+  font-size: 0.8125rem;
+}
+
+.tracker-days .missed {
+  border-color: var(--muted);
+}
+
+.tracker-days .done {
+  background: var(--gold);
+  color: var(--night);
+  font-weight: 700;
+}
+
 .log em,
 .quiet {
   color: var(--muted);

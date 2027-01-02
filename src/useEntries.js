@@ -1,8 +1,9 @@
 import { onScopeDispose, ref, watch } from 'vue';
 import { useAccount } from './useAccount.js';
 
-// The signed-in person's 'intentions', 'activities' or 'goals', kept up to date.
-// Intentions and activities belong to a day, so they also need
+// The signed-in person's entries of one kind, kept up to date: 'intentions', 'activities',
+// 'goals', 'habits' (things to do everyday) or 'checks' (the days each habit was done).
+// Intentions, activities and checks belong to a day, so they also need
 // `from` and `to`, refs such as 2027-01-01. Leave out `to` for a single day.
 export function useEntries(kind, from = ref(null), to = from) {
   const { user, getBackend } = useAccount();
@@ -28,12 +29,13 @@ export function useEntries(kind, from = ref(null), to = from) {
   onScopeDispose(() => stop());
 
   // `extra` is anything else to save with it, such as a goal's year.
-  async function add(text, extra = {}) {
+  // Without an `id`, it gets a new one.
+  async function add(text, extra = {}, id = null) {
     problem.value = '';
     const entry = { text, created: Date.now(), ...extra };
     if (from.value) entry.date = from.value;
     try {
-      await getBackend().addEntry(user.value.uid, kind, entry);
+      await getBackend().addEntry(user.value.uid, kind, entry, id);
     } catch {
       problem.value = `Could not save "${text}". Please add it again.`;
     }
