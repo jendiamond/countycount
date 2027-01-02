@@ -21,14 +21,13 @@ const activities = reactive(useEntries('activities', date));
 <template>
   <template v-if="user">
     <section class="log" aria-label="Intentions">
-      <AddEntry label="Intentions for the day" @add="intentions.add" />
+      <h2>Intentions for the day</h2>
       <EntryList
-        removable
         empty="No intentions for this day yet."
         :entries="intentions.entries"
         :problem="intentions.problem"
-        @remove="intentions.remove"
       />
+      <AddEntry label="Add an intention" @add="intentions.add" />
     </section>
     <section class="log" aria-label="Activities">
       <AddEntry label="What did you do?" @add="activities.add" />
