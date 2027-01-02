@@ -26,7 +26,11 @@ pnpm build
 
 ## Where things are
 
-- `src/App.vue`: the page
+- `src/App.vue`: what every page shares (the links and the heading)
+- `src/HomePage.vue`: the front page
+- `src/MonthPage.vue`: the page for a month, such as `/january`
+- `src/router.js`: which address shows which page
+- `src/SiteNav.vue`: the row of links
 - `src/Countdown.vue`: one countdown
 - `src/time.js`: the date math, always in Los Angeles time
 - `src/useNow.js`: the ticking clock
