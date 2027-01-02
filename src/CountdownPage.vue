@@ -18,6 +18,8 @@ const showGreeting = computed(() => status.value.isNewYearsDay && status.value.y
   <NewYearGreeting v-if="showGreeting" :year="status.year" />
   <!-- The countdown fills the phone, except when the greeting does. -->
   <Countdown
+    class="full-width"
+    wide-title
     :title="`Countdown to ${status.year + 1}`"
     :target="status.nextYear"
     :now="now"

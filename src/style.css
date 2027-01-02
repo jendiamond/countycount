@@ -3,6 +3,7 @@
   --text: #f4f1e8;
   --muted: #aeb4d0;
   --gold: #ffc857;
+  --pink: #ff5c8a;
   font-family: ui-rounded, 'SF Pro Rounded', system-ui, sans-serif;
   color: var(--text);
   background: var(--night);
@@ -311,6 +312,28 @@ dd {
 dt {
   color: var(--muted);
   font-size: 0.9375rem;
+}
+
+/* The countdown page's title runs from one side of the screen to the other. */
+.full-width {
+  width: 100%;
+}
+
+.wide-title {
+  margin: 0 -12px;
+  color: var(--pink);
+}
+
+.wide-title svg {
+  display: block;
+  width: 100%;
+  overflow: visible;
+}
+
+.wide-title text {
+  font-size: 10.8px;
+  font-weight: 700;
+  fill: currentColor;
 }
 
 /* One countdown on screen: fill the phone with it. */
