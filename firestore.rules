@@ -31,12 +31,36 @@ service cloud.firestore {
         && isDayEntry(request.resource.data, ['date', 'text', 'created']);
     }
 
-    // countycount: and only their own intentions, which can be checked off as done.
+    function twoDigits(number) {
+      return number < 10 ? '0' + string(number) : string(number);
+    }
+
+    // True until a day such as 2027-01-01 is over in Los Angeles. Dates written this way
+    // sort in time order. Los Angeles is 8 hours behind UTC in winter and 7 in summer.
+    // This always uses 8, so in summer a day stays open here until 1 am.
+    function dayIsOpen(date) {
+      let now = request.time - duration.value(8, 'h');
+      return date >= string(now.year()) + '-' + twoDigits(now.month()) + '-' + twoDigits(now.day());
+    }
+
+    function isIntention(entry) {
+      return isDayEntry(entry, ['date', 'text', 'created', 'done'])
+        && entry.get('done', false) is bool;
+    }
+
+    // countycount: and only their own intentions. Once the day is over, they can only be
+    // checked off as done.
     match /users/{uid}/intentions/{intentionId} {
-      allow read, delete: if isOwner(uid);
-      allow create, update: if isOwner(uid)
-        && isDayEntry(request.resource.data, ['date', 'text', 'created', 'done'])
-        && request.resource.data.get('done', false) is bool;
+      allow read: if isOwner(uid);
+      allow create: if isOwner(uid)
+        && isIntention(request.resource.data)
+        && dayIsOpen(request.resource.data.date);
+      allow update: if isOwner(uid)
+        && isIntention(request.resource.data)
+        && request.resource.data.date == resource.data.date
+        && (dayIsOpen(resource.data.date)
+          || request.resource.data.diff(resource.data).affectedKeys().hasOnly(['done']));
+      allow delete: if isOwner(uid) && dayIsOpen(resource.data.date);
     }
 
     // countycount: and only their own things to do everyday. They can be added to,
