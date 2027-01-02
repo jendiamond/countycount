@@ -321,7 +321,7 @@ dt {
 }
 
 .big dd {
-  font-size: min(34vw, 12vh);
+  font-size: min(30vw, 10.5vh);
   line-height: 0.95;
   color: var(--gold);
 }
@@ -363,13 +363,13 @@ dt {
   }
 
   .big dd {
-    font-size: min(16vw, 34vh);
+    font-size: min(13vw, 34vh);
   }
 }
 
 @media (min-width: 700px) {
   nav ul {
-    grid-template-columns: repeat(13, 1fr);
+    grid-template-columns: repeat(14, 1fr);
     max-width: 800px;
   }
 

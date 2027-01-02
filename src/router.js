@@ -1,4 +1,5 @@
 import { createRouter, createWebHistory } from 'vue-router';
+import CountdownPage from './CountdownPage.vue';
 import DayPage from './DayPage.vue';
 import HomePage from './HomePage.vue';
 import MonthLogPage from './MonthLogPage.vue';
@@ -34,6 +35,7 @@ export const router = createRouter({
   history: createWebHistory(),
   routes: [
     { path: '/', component: HomePage },
+    { path: '/countdown', component: CountdownPage, meta: { title: 'Countdown | countycount' } },
     ...monthRoutes,
     ...dayRoutes,
     ...monthLogRoutes,

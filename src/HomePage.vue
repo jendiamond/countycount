@@ -2,6 +2,7 @@
 import { computed } from 'vue';
 import Countdown from './Countdown.vue';
 import GoalList from './GoalList.vue';
+import NewYearGreeting from './NewYearGreeting.vue';
 import SignedInAs from './SignedInAs.vue';
 import { getStatus, openGoalYear } from './time.js';
 import { useAccount } from './useAccount.js';
@@ -22,9 +23,7 @@ const goalYears = computed(() => {
 </script>
 
 <template>
-  <p v-if="status.isNewYearsDay" class="greeting">
-    Happy New Year Kel, Ben, Dave, Lars & Jen! <span>{{ status.year }}</span>
-  </p>
+  <NewYearGreeting v-if="status.isNewYearsDay" :year="status.year" />
   <!-- In December the countdown fills the phone, ready for New Year's Eve. -->
   <Countdown
     :title="`Countdown to ${status.year + 1}`"
