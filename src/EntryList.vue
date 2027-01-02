@@ -1,7 +1,7 @@
 <script setup>
 import { ref } from 'vue';
 
-// A list of activities or goals. With `label`, it also has a box to add more.
+// A list of intentions, activities or goals. With `label`, it also has a box to add more.
 defineProps({
   entries: { type: Array, default: null }, // null while loading
   problem: { type: String, default: '' },

@@ -1,8 +1,8 @@
 import { onScopeDispose, ref, watch } from 'vue';
 import { useAccount } from './useAccount.js';
 
-// The signed-in person's 'activities' or 'goals', kept up to date.
-// Activities belong to a day, so they also need `date`, a ref such as 2027-01-01.
+// The signed-in person's 'intentions', 'activities' or 'goals', kept up to date.
+// Intentions and activities belong to a day, so they also need `date`, a ref such as 2027-01-01.
 export function useEntries(kind, date = ref(null)) {
   const { user, getBackend } = useAccount();
   const entries = ref(null); // null while loading

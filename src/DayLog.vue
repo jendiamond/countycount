@@ -1,5 +1,5 @@
 <script setup>
-import { toRef } from 'vue';
+import { reactive, toRef } from 'vue';
 import EntryList from './EntryList.vue';
 import SignIn from './SignIn.vue';
 import { useAccount } from './useAccount.js';
@@ -10,20 +10,37 @@ const props = defineProps({
 });
 
 const { user } = useAccount();
-const { entries, problem, add, remove } = useEntries('activities', toRef(props, 'date'));
+const date = toRef(props, 'date');
+
+// Each list is used as a whole in the template, so reactive() unwraps its refs.
+const intentions = reactive(useEntries('intentions', date));
+const activities = reactive(useEntries('activities', date));
 </script>
 
 <template>
-  <section class="log" aria-label="Activities">
-    <EntryList
-      v-if="user"
-      label="What did you do?"
-      empty="Nothing logged for this day yet."
-      :entries="entries"
-      :problem="problem"
-      @add="add"
-      @remove="remove"
-    />
-    <SignIn v-else reason="Sign in to see and add your activities. Each person sees only their own." />
+  <template v-if="user">
+    <section class="log" aria-label="Intentions">
+      <EntryList
+        label="Intentions for the day"
+        empty="No intentions for this day yet."
+        :entries="intentions.entries"
+        :problem="intentions.problem"
+        @add="intentions.add"
+        @remove="intentions.remove"
+      />
+    </section>
+    <section class="log" aria-label="Activities">
+      <EntryList
+        label="What did you do?"
+        empty="Nothing logged for this day yet."
+        :entries="activities.entries"
+        :problem="activities.problem"
+        @add="activities.add"
+        @remove="activities.remove"
+      />
+    </section>
+  </template>
+  <section v-else class="log">
+    <SignIn reason="Sign in to add your intentions and activities. Each person sees only their own." />
   </section>
 </template>
