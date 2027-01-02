@@ -1,6 +1,7 @@
 import { createRouter, createWebHistory } from 'vue-router';
 import DayPage from './DayPage.vue';
 import HomePage from './HomePage.vue';
+import MonthLogPage from './MonthLogPage.vue';
 import MonthPage from './MonthPage.vue';
 import { describeDay, isRealDay, MONTHS } from './time.js';
 
@@ -21,12 +22,21 @@ const dayRoutes = MONTHS.map((name, index) => ({
   meta: { month: index + 1 },
 }));
 
+// One page to look back at each month: /january/2027.
+const monthLogRoutes = MONTHS.map((name, index) => ({
+  path: `/${name.toLowerCase()}/:year(2\\d{3})`,
+  component: MonthLogPage,
+  props: (route) => ({ year: Number(route.params.year), month: index + 1 }),
+  meta: { title: `${name} | countycount`, month: index + 1 },
+}));
+
 export const router = createRouter({
   history: createWebHistory(),
   routes: [
     { path: '/', component: HomePage },
     ...monthRoutes,
     ...dayRoutes,
+    ...monthLogRoutes,
     { path: '/:unknown(.*)*', redirect: '/' },
   ],
 });

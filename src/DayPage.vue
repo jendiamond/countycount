@@ -3,7 +3,7 @@ import { computed } from 'vue';
 import DayLog from './DayLog.vue';
 import GoalList from './GoalList.vue';
 import SignedInAs from './SignedInAs.vue';
-import { dayPath, describeDay, moveDay, today } from './time.js';
+import { dayPath, describeDay, monthPath, moveDay, today } from './time.js';
 import { useAccount } from './useAccount.js';
 
 const props = defineProps({
@@ -32,6 +32,7 @@ const hasNext = computed(() => shown.value.date < current.value);
   <div class="day-links">
     <RouterLink :to="dayPath(moveDay(props, -1))">← Day before</RouterLink>
     <RouterLink v-if="hasNext" :to="dayPath(moveDay(props, 1))">Day after →</RouterLink>
+    <RouterLink class="whole-month" :to="monthPath(props)">See all of {{ shown.monthName }}</RouterLink>
   </div>
   <!-- When signed out, the log above already has the sign-in button. -->
   <GoalList v-if="user" />

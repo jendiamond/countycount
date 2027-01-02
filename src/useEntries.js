@@ -2,14 +2,15 @@ import { onScopeDispose, ref, watch } from 'vue';
 import { useAccount } from './useAccount.js';
 
 // The signed-in person's 'intentions', 'activities' or 'goals', kept up to date.
-// Intentions and activities belong to a day, so they also need `date`, a ref such as 2027-01-01.
-export function useEntries(kind, date = ref(null)) {
+// Intentions and activities belong to a day, so they also need
+// `from` and `to`, refs such as 2027-01-01. Leave out `to` for a single day.
+export function useEntries(kind, from = ref(null), to = from) {
   const { user, getBackend } = useAccount();
   const entries = ref(null); // null while loading
   const problem = ref('');
   let stop = () => {};
 
-  watch([user, date], ([person, day]) => {
+  watch([user, from, to], ([person, first, last]) => {
     stop();
     stop = () => {};
     entries.value = null;
@@ -18,7 +19,7 @@ export function useEntries(kind, date = ref(null)) {
     stop = getBackend().watchEntries(
       person.uid,
       kind,
-      day,
+      first && { first, last },
       (list) => (entries.value = list.sort((a, b) => a.created - b.created)),
       () => (problem.value = `Could not load your ${kind}. Refresh the page to try again.`),
     );
@@ -29,7 +30,7 @@ export function useEntries(kind, date = ref(null)) {
   async function add(text) {
     problem.value = '';
     const entry = { text, created: Date.now() };
-    if (date.value) entry.date = date.value;
+    if (from.value) entry.date = from.value;
     try {
       await getBackend().addEntry(user.value.uid, kind, entry);
     } catch {

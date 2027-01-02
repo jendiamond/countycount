@@ -41,6 +41,8 @@ pnpm build
 - `src/HomePage.vue`: the front page
 - `src/MonthPage.vue`: the page for a month, such as `/january`
 - `src/DayPage.vue`: the page for one day
+- `src/MonthLogPage.vue`: looking back at a month, such as `/january/2027`
+- `src/monthLog.js`: sorts a month's entries into days
 - `src/DayLog.vue`: a day's intentions and activities
 - `src/GoalList.vue`: the goals
 - `src/EntryList.vue`: the list and the Add box that intentions, activities and goals all use

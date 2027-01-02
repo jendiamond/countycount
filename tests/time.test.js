@@ -1,7 +1,9 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
+import { groupByDay } from '../src/monthLog.js';
 import {
-  dayPath, describeDay, getMonthStatus, getStatus, isRealDay, moveDay, ordinal, startOfMonth, timeLeft, today,
+  dayPath, describeDay, getMonthStatus, getStatus, isRealDay, monthPath, moveDay, moveMonth,
+  ordinal, parseDate, startOfMonth, timeLeft, today,
 } from '../src/time.js';
 
 const at = (iso) => Date.parse(iso);
@@ -100,4 +102,25 @@ test('describes a day', () => {
   assert.deepEqual(describeDay({ year: 2027, month: 1, day: 1 }), {
     date: '2027-01-01', ordinal: '1st', monthName: 'January', weekday: 'Friday',
   });
+});
+
+test('moving a month crosses years', () => {
+  assert.equal(monthPath(moveMonth({ year: 2027, month: 1 }, -1)), '/december/2026');
+  assert.equal(monthPath(moveMonth({ year: 2027, month: 12 }, 1)), '/january/2028');
+});
+
+test('a written date turns back into its parts', () => {
+  assert.deepEqual(parseDate('2027-01-05'), { year: 2027, month: 1, day: 5 });
+});
+
+test('a month is sorted into days, without the empty ones', () => {
+  const entry = (date, text) => ({ date, text });
+  const days = groupByDay(
+    [entry('2027-01-10', 'Rest')],
+    [entry('2027-01-10', 'Napped'), entry('2027-01-02', 'Ran'), entry('2027-01-10', 'Read')],
+  );
+  assert.deepEqual(days.map((day) => day.date), ['2027-01-02', '2027-01-10']);
+  assert.deepEqual(days[0].intentions, []);
+  assert.deepEqual(days[1].intentions.map((e) => e.text), ['Rest']);
+  assert.deepEqual(days[1].activities.map((e) => e.text), ['Napped', 'Read']);
 });

@@ -1,7 +1,7 @@
 <script setup>
 import { computed } from 'vue';
 import { useRoute } from 'vue-router';
-import { dayPath, MONTHS, today } from './time.js';
+import { dayPath, monthPath, MONTHS, today } from './time.js';
 
 const props = defineProps({
   now: { type: Number, required: true },
@@ -9,7 +9,14 @@ const props = defineProps({
 
 const route = useRoute();
 
-// The month we are in opens today's page. The others open the month's own page.
+// The month we are in opens today's page. A month that's over opens its log,
+// and one that hasn't started opens its countdown.
+function pathFor(month, date) {
+  if (month === date.month) return dayPath(date);
+  if (month < date.month) return monthPath({ year: date.year, month });
+  return `/${MONTHS[month - 1].toLowerCase()}`;
+}
+
 const links = computed(() => {
   const date = today(props.now);
   return [
@@ -17,7 +24,7 @@ const links = computed(() => {
     ...MONTHS.map((name, index) => ({
       text: name.slice(0, 3).toUpperCase(),
       label: name,
-      to: index + 1 === date.month ? dayPath(date) : `/${name.toLowerCase()}`,
+      to: pathFor(index + 1, date),
       current: route.meta.month === index + 1,
     })),
   ];

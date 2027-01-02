@@ -135,14 +135,51 @@ h2 {
 
 .day-links {
   display: flex;
+  flex-wrap: wrap;
   justify-content: center;
-  gap: 24px;
+  gap: 4px 24px;
   width: 100%;
 }
 
 .day-links a {
   padding: 10px;
   color: var(--text);
+}
+
+.day-links .whole-month {
+  flex-basis: 100%;
+}
+
+/* Looking back at a month */
+.month-title {
+  font-size: clamp(1.75rem, 9vw, 3rem);
+  color: var(--gold);
+}
+
+.past-day {
+  padding-top: 14px;
+  border-top: 1px solid #ffffff26;
+  text-align: left;
+}
+
+.past-day a {
+  display: inline-block;
+  padding: 6px 0;
+  color: var(--text);
+}
+
+.past-day h4 {
+  margin-top: 6px;
+  color: var(--muted);
+  font-size: 0.9375rem;
+  font-weight: 400;
+}
+
+.log .past-day li {
+  display: block;
+  padding: 3px 0;
+  border: 0;
+  overflow-wrap: anywhere;
 }
 
 /* Intentions, activities and goals */
