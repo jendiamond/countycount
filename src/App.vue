@@ -13,7 +13,7 @@ const status = computed(() => getStatus(now.value));
 
 <template>
   <main>
-    <h1 v-if="status.isNewYearsDay">Happy New Year Kel, Ben, Lars & Jen! <span>{{ status.year }}</span></h1>
+    <h1 v-if="status.isNewYearsDay">Happy New Year Kel, Ben, Dave, Lars & Jen! <span>{{ status.year }}</span></h1>
     <h2>2027 is going to be great!</h2>
     <Countdown
       v-for="countdown in status.countdowns"
