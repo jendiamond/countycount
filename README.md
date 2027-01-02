@@ -17,9 +17,9 @@ To see midnight without waiting, pretend it is another time (this only works wit
 
 http://localhost:5195/?now=2026-12-31T23:59:45-08:00
 
-## The activity log
+## Activities and goals
 
-Each day has a page, such as `/january/01/2027`, where you sign in with Google and add what you did. Entries are kept in Firebase's database, in the same project as cardycards, and `firestore.rules` lets each person see only their own.
+Each day has a page, such as `/january/01/2027`, where you sign in with Google and add what you did. Goals are written on the front page and show on every month and day page. Both are kept in Firebase's database, in the same project as cardycards, and `firestore.rules` lets each person see only their own.
 
 | Command | What it does |
 | --- | --- |
@@ -41,8 +41,12 @@ pnpm build
 - `src/HomePage.vue`: the front page
 - `src/MonthPage.vue`: the page for a month, such as `/january`
 - `src/DayPage.vue`: the page for one day
-- `src/DayLog.vue`: the sign-in button and the list of activities
-- `src/useDayLog.js`: who is signed in, and adding and deleting
+- `src/DayLog.vue`: a day's activities
+- `src/GoalList.vue`: the goals
+- `src/EntryList.vue`: the list and the Add box that activities and goals both use
+- `src/SignIn.vue` and `src/SignedInAs.vue`: signing in and out
+- `src/useAccount.js`: who is signed in
+- `src/useEntries.js`: loading, adding and deleting
 - `src/backend/`: `firebase.js` (the real log) and `demo.js` (the pretend one)
 - `firestore.rules`: who can read and write what in the database
 - `src/router.js`: which address shows which page

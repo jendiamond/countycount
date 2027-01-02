@@ -1,6 +1,7 @@
 <script setup>
 import { computed } from 'vue';
 import Countdown from './Countdown.vue';
+import GoalList from './GoalList.vue';
 import { getMonthStatus } from './time.js';
 
 const props = defineProps({
@@ -14,4 +15,5 @@ const status = computed(() => getMonthStatus(props.now, props.month));
 <template>
   <h2 v-if="status.day" class="day-count"><span>{{ status.day }}</span> Day of {{ status.name }}</h2>
   <Countdown v-else :title="status.title" :target="status.target" :now="now" />
+  <GoalList />
 </template>

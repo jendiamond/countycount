@@ -18,7 +18,8 @@ const app = initializeApp({
 const auth = getAuth(app);
 const db = getFirestore(app);
 
-const activitiesOf = (uid) => collection(db, 'users', uid, 'activities');
+// kind is 'activities' or 'goals'.
+const entriesOf = (uid, kind) => collection(db, 'users', uid, kind);
 
 export const watchUser = (onUser) => onAuthStateChanged(auth, onUser);
 
@@ -30,10 +31,12 @@ export function signIn() {
 
 export const leave = () => signOut(auth);
 
-// Calls onChange with the day's activities now and after every change. Returns a stop function.
-export function watchDay(uid, date, onChange, onError) {
+// Calls onChange with the entries now and after every change. Returns a stop function.
+// With a date, only that day's entries.
+export function watchEntries(uid, kind, date, onChange, onError) {
+  const all = entriesOf(uid, kind);
   return onSnapshot(
-    query(activitiesOf(uid), where('date', '==', date)),
+    date ? query(all, where('date', '==', date)) : all,
     { includeMetadataChanges: true },
     (snapshot) => onChange(snapshot.docs.map((entry) => ({
       ...entry.data(),
@@ -44,6 +47,6 @@ export function watchDay(uid, date, onChange, onError) {
   );
 }
 
-export const addActivity = (uid, activity) => setDoc(doc(activitiesOf(uid)), activity);
+export const addEntry = (uid, kind, entry) => setDoc(doc(entriesOf(uid, kind)), entry);
 
-export const removeActivity = (uid, id) => deleteDoc(doc(activitiesOf(uid), id));
+export const removeEntry = (uid, kind, id) => deleteDoc(doc(entriesOf(uid, kind), id));
