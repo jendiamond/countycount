@@ -39,6 +39,15 @@ export function useEntries(kind, from = ref(null), to = from) {
     }
   }
 
+  async function setDone(id, done) {
+    problem.value = '';
+    try {
+      await getBackend().changeEntry(user.value.uid, kind, id, { done });
+    } catch {
+      problem.value = 'Could not save that check mark. Please try again.';
+    }
+  }
+
   async function remove(id) {
     problem.value = '';
     try {
@@ -48,5 +57,5 @@ export function useEntries(kind, from = ref(null), to = from) {
     }
   }
 
-  return { entries, problem, add, remove };
+  return { entries, problem, add, setDone, remove };
 }

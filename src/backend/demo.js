@@ -31,6 +31,11 @@ export async function addEntry(uid, kind, entry) {
   tellWatchers();
 }
 
+export async function changeEntry(uid, kind, id, changes) {
+  entries.set(id, { ...entries.get(id), ...changes });
+  tellWatchers();
+}
+
 export async function removeEntry(uid, kind, id) {
   entries.delete(id);
   tellWatchers();

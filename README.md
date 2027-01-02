@@ -19,7 +19,7 @@ http://localhost:5195/?now=2026-12-31T23:59:45-08:00
 
 ## Intentions, activities and goals
 
-Each day has a page, such as `/january/01/2027`, where you sign in with Google and add your intentions and what you did. Goals are written on the front page and show on every month and day page. A year's goals can be added and deleted from December 1 through January 7, and then they are locked. They are all kept in Firebase's database, in the same project as cardycards, and `firestore.rules` lets each person see only their own.
+Each day has a page, such as `/january/01/2027`, where you sign in with Google and add your intentions and what you did. Each intention has a box to check off once it is done. Goals are written on the front page and show on every month and day page. A year's goals can be added and deleted from December 1 through January 7, and then they are locked. They are all kept in Firebase's database, in the same project as cardycards, and `firestore.rules` lets each person see only their own.
 
 | Command | What it does |
 | --- | --- |
@@ -50,7 +50,7 @@ pnpm build
 - `src/EntryList.vue` and `src/AddEntry.vue`: the list and the Add box that intentions, activities and goals all use
 - `src/SignIn.vue` and `src/SignedInAs.vue`: signing in and out
 - `src/useAccount.js`: who is signed in
-- `src/useEntries.js`: loading, adding and deleting
+- `src/useEntries.js`: loading, adding, checking off and deleting
 - `src/backend/`: `firebase.js` (the real log) and `demo.js` (the pretend one)
 - `firestore.rules`: who can read and write what in the database
 - `src/router.js`: which address shows which page

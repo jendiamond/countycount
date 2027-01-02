@@ -52,7 +52,7 @@ const hasNext = computed(() => {
       <h3><RouterLink :to="day.path">{{ day.title }}</RouterLink></h3>
       <template v-if="day.intentions.length">
         <h4>Intentions</h4>
-        <ul><li v-for="entry in day.intentions" :key="entry.id">{{ entry.text }}</li></ul>
+        <ul><li v-for="entry in day.intentions" :key="entry.id">{{ entry.done ? '✓ ' : '' }}{{ entry.text }}</li></ul>
       </template>
       <template v-if="day.activities.length">
         <h4>What I did</h4>
