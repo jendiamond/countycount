@@ -1,18 +1,22 @@
 <script setup>
+import EditEntry from './EditEntry.vue';
+
 // A list of intentions, activities or goals. With `removable`, each has a Delete button.
 // With `checkable`, each has a box to check off when it is done.
 // With `movable`, each has arrows to move it up or down.
+// With `editable`, the words of each can be changed.
 // With `block`, the entries run together, separated by commas.
 defineProps({
   entries: { type: Array, default: null }, // null while loading
   problem: { type: String, default: '' },
   removable: { type: Boolean, default: false },
+  editable: { type: Boolean, default: false },
   movable: { type: Boolean, default: false },
   checkable: { type: Boolean, default: false },
   empty: { type: String, required: true },
   block: { type: Boolean, default: false },
 });
-const emit = defineEmits(['remove', 'done', 'move']);
+const emit = defineEmits(['remove', 'done', 'move', 'edit']);
 
 function confirmRemove(entry) {
   if (window.confirm(`Delete "${entry.text}"?`)) emit('remove', entry.id);
@@ -30,7 +34,8 @@ function confirmRemove(entry) {
   </p>
   <ul v-else-if="entries">
     <li v-for="(entry, index) in entries" :key="entry.id">
-      <label v-if="checkable" class="check" :class="{ done: entry.done }">
+      <EditEntry v-if="editable" :text="entry.text" @save="(text) => emit('edit', entry.id, text)" />
+      <label v-else-if="checkable" class="check" :class="{ done: entry.done }">
         <input
           type="checkbox"
           :checked="Boolean(entry.done)"

@@ -53,6 +53,15 @@ export function useEntries(kind, from = ref(null), to = from) {
     }
   }
 
+  async function setText(id, text) {
+    problem.value = '';
+    try {
+      await getBackend().changeEntries(user.value.uid, kind, { [id]: { text } });
+    } catch {
+      problem.value = `Could not save "${text}". Please try again.`;
+    }
+  }
+
   // Moves an entry up (-1) or down (1) by trading places with the one next to it.
   async function move(id, step) {
     problem.value = '';
@@ -79,5 +88,5 @@ export function useEntries(kind, from = ref(null), to = from) {
     }
   }
 
-  return { entries, problem, add, setDone, move, remove };
+  return { entries, problem, add, setDone, setText, move, remove };
 }

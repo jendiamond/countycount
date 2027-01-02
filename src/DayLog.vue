@@ -1,5 +1,5 @@
 <script setup>
-import { reactive, toRef } from 'vue';
+import { reactive, ref, toRef, watch } from 'vue';
 import AddEntry from './AddEntry.vue';
 import EntryList from './EntryList.vue';
 import SignIn from './SignIn.vue';
@@ -16,6 +16,16 @@ const date = toRef(props, 'date');
 // Each list is used as a whole in the template, so reactive() unwraps its refs.
 const intentions = reactive(useEntries('intentions', date));
 const activities = reactive(useEntries('activities', date));
+
+const editing = ref(false); // shows boxes to change the intentions, and Delete buttons
+watch(date, () => (editing.value = false));
+
+function toggleEditing() {
+  // On an iPhone, tapping a button doesn't leave the box you were typing in.
+  // Leaving it here saves the change.
+  document.activeElement?.blur();
+  editing.value = !editing.value;
+}
 </script>
 
 <template>
@@ -23,12 +33,19 @@ const activities = reactive(useEntries('activities', date));
     <section class="log" aria-label="Intentions">
       <h2>Intentions for the day</h2>
       <EntryList
-        checkable
+        :checkable="!editing"
+        :editable="editing"
+        :removable="editing"
         empty="No intentions for this day yet."
         :entries="intentions.entries"
         :problem="intentions.problem"
         @done="intentions.setDone"
+        @edit="intentions.setText"
+        @remove="intentions.remove"
       />
+      <button v-if="intentions.entries?.length" class="edit" type="button" @click="toggleEditing">
+        {{ editing ? 'Done' : 'Edit intentions' }}
+      </button>
       <AddEntry label="Add an intention" @add="intentions.add" />
     </section>
     <!-- Activities can't be added any more. Days that already have some still show them. -->
